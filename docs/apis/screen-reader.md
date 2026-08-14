@@ -1,8 +1,8 @@
 ---
 title: Screen Reader Capacitor Plugin API
 description: スクリーンリーダーAPIは、TalkBack/VoiceOver/などへのアクセスを提供し、視覚的なアクセシビリティのための簡単なテキスト読み上げ機能を提供します。
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/screen-reader/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/screen-reader/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/next/screen-reader/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/next/screen-reader/src/definitions.ts
 sidebar_label: Screen Reader
 ---
 

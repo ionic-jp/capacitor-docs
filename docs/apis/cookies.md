@@ -1,8 +1,8 @@
 ---
 title: Cookies Capacitor Plugin API
 description: Capacitor Cookies APIは、`document.cookie`をネイティブライブラリを使用するようにパッチすることでネイティブのクッキーサポートを提供します。
-custom_edit_url: https://github.com/ionic-team/capacitor/blob/main/core/cookies.md
-editApiUrl: https://github.com/ionic-team/capacitor/blob/main/core/src/core-plugins.ts
+custom_edit_url: https://github.com/ionic-team/capacitor/blob/next/core/cookies.md
+editApiUrl: https://github.com/ionic-team/capacitor/blob/next/core/src/core-plugins.ts
 sidebar_label: Cookies
 ---
 

@@ -43,8 +43,10 @@ npm install @capacitor/device@latest-7
 - [Background Runner](/apis/background-runner.md)
 - [Barcode Scanner](/apis/barcode-scanner.md)
 - [Browser](/apis/browser.md)
+- [Calendar](/apis/calendar.md)
 - [Camera](/apis/camera.md)
 - [Clipboard](/apis/clipboard.md)
+- [Contacts](/apis/contacts.md)
 - [Cookies](/apis/cookies.md)
 - [Device](/apis/device.md)
 - [Dialog](/apis/dialog.md)
@@ -57,6 +59,7 @@ npm install @capacitor/device@latest-7
 - [Http](/apis/http.md)
 - [InAppBrowser](/apis/inappbrowser.md)
 - [Keyboard](/apis/keyboard.md)
+- [Local LLM 🧪](/apis/local-llm.md)
 - [Local Notifications](/apis/local-notifications.md)
 - [Motion](/apis/motion.md)
 - [Network](/apis/network.md)
@@ -71,7 +74,6 @@ npm install @capacitor/device@latest-7
 - [System Bars](/apis/system-bars.md)
 - [Text Zoom](/apis/text-zoom.md)
 - [Toast](/apis/toast.md)
-- [Watch 🧪](/apis/watch.md)
 
 ## GitHub
 

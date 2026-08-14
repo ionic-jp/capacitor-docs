@@ -1,8 +1,8 @@
 ---
 title: Text Zoom Capacitor Plugin API
 description: テキストズームAPIは、視覚的なアクセシビリティのためにWeb Viewのテキストサイズを変更する機能を提供します。
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/text-zoom/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/text-zoom/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/next/text-zoom/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/next/text-zoom/src/definitions.ts
 sidebar_label: Text Zoom
 ---
 

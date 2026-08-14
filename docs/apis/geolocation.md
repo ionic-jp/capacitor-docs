@@ -1,8 +1,8 @@
 ---
 title: Geolocation Capacitor Plugin API
 description: Geolocation APIは、GPSを使用してデバイスの現在位置を取得および追跡するためのシンプルなメソッドを提供します。利用可能な場合は、高度、方位、速度の情報も含まれます。
-custom_edit_url: https://github.com/ionic-team/capacitor-geolocation/blob/main/packages/capacitor-plugin/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-geolocation/blob/main/packages/capacitor-plugin/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-geolocation/blob/next/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-geolocation/blob/next/src/definitions.ts
 sidebar_label: Geolocation
 ---
 
@@ -24,13 +24,16 @@ Appleは、位置情報のために`Info.plist`にプライバシー説明を指
 - `NSLocationAlwaysAndWhenInUseUsageDescription`（`Privacy - Location Always and When In Use Usage Description`）
 - `NSLocationWhenInUseUsageDescription`（`Privacy - Location When In Use Usage Description`）
 
-> [!NOTE]
-> このCapacitorプラグインはバックグラウンドジオロケーションを直接サポートしていません。ただし、
-> [`ion-ios-geolocation`](https://github.com/ionic-team/ion-ios-geolocation)に依存しており、
-> バックグラウンドで位置を報告できます。そのため、Appleは`Info.plist`に
-> `NSLocationAlwaysAndWhenInUseUsageDescription`エントリを含めることを要求しています。この権限
-> プロンプトはユーザーには表示されないため、`NSLocationWhenInUseUsageDescription`と同じ
-> 説明文字列を安全に使用できます。
+:::info[バックグラウンド位置情報の使用目的文字列]
+
+このCapacitorプラグインはバックグラウンドジオロケーションを直接サポートしていません。ただし、
+[`ion-ios-geolocation`](https://github.com/ionic-team/ion-ios-geolocation)に依存しており、
+バックグラウンドで位置を報告できます。そのため、Appleは`Info.plist`に
+`NSLocationAlwaysAndWhenInUseUsageDescription`エントリを含めることを要求しています。この権限
+プロンプトはユーザーには表示されないため、`NSLocationWhenInUseUsageDescription`と同じ
+説明文字列を安全に使用できます。
+
+:::
 
 XcodeでのiOSパーミッションの設定については、[iOSガイド](https://capacitorjs.com/docs/ios)の[`Info.plist`の設定](https://capacitorjs.com/docs/ios/configuration#configuring-infoplist)を参照してください。
 
@@ -46,6 +49,12 @@ XcodeでのiOSパーミッションの設定については、[iOSガイド](htt
 ```
 
 最初の2つのパーミッションは、大まかな位置と詳細な位置の両方の位置データを要求します。最後の行はオプションですが、アプリがGPSを必要とする場合は必要です。省略しても構いませんが、GPSハードウェアのないデバイスにアプリがインストールされる可能性があることに注意してください。
+
+:::note
+
+概算位置（精度は変動しますが、通常は約2キロメートル）だけが必要な場合は、`ACCESS_COARSE_LOCATION` と `<uses-feature>` のみを宣言し、位置情報を要求するときに `enableHighAccuracy=false` を使用できます。
+
+:::
 
 Androidパーミッションの設定の詳細については、[Androidガイド](https://capacitorjs.com/docs/android)の[パーミッションの設定](https://capacitorjs.com/docs/android/configuration#setting-permissions)を参照してください。
 
@@ -167,10 +176,10 @@ Not available on web.
 
 #### Position
 
-| Prop            | Type                                                                                                                                                                                | Description                                             | Since |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ----- |
-| **`timestamp`** | <code>number</code>                                                                                                                                                                 | Creation timestamp for coords                           | 1.0.0 |
-| **`coords`**    | <code>{ latitude: number; longitude: number; accuracy: number; altitudeAccuracy: number \| null; altitude: number \| null; speed: number \| null; heading: number \| null; }</code> | The GPS coordinates along with the accuracy of the data | 1.0.0 |
+| Prop            | Type                                                                                                                                                                                                                                                                                                       | Description                                             | Since |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ----- |
+| **`timestamp`** | <code>number</code>                                                                                                                                                                                                                                                                                        | Creation timestamp for coords                           | 1.0.0 |
+| **`coords`**    | <code>{ latitude: number; longitude: number; accuracy: number; altitudeAccuracy: number \| null; altitude: number \| null; speed: number \| null; heading: number \| null; magneticHeading: number \| null; trueHeading: number \| null; headingAccuracy: number \| null; course: number \| null; }</code> | The GPS coordinates along with the accuracy of the data | 1.0.0 |
 
 
 #### PositionOptions
@@ -181,7 +190,7 @@ Not available on web.
 | **`timeout`**                | <code>number</code>  | The maximum wait time in milliseconds for location updates.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | <code>10000</code>     | 1.0.0 |
 | **`maximumAge`**             | <code>number</code>  | The maximum age in milliseconds of a possible cached position that is acceptable to return                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | <code>0</code>         | 1.0.0 |
 | **`minimumUpdateInterval`**  | <code>number</code>  | The minimum update interval for `watchPosition`. Not to be confused with `interval`. If location updates are available faster than this interval then an update will only occur if the minimum update interval has expired since the last location update. This parameter is only available for Android. It has no effect on iOS or Web platforms.                                                                                                                                                                                                                                                                                                                                                                                                  | <code>5000</code>      | 6.1.0 |
-| **`interval`**               | <code>number</code>  | Desired interval in milliseconds to receive location updates in `watchPosition`. For very low values of `interval` (a couple seconds or less), the platform may not guarantee timely location updates - they may take longer than specified. The platform may also be able to provide location updates faster than `interval`. You may use `minimumUpdateInterval` to control that behavior. For backwards compatiblity with version 7.1.x, if no value is passed, the default value of this parameter is that of `timeout`. This parameter is only available for Android. It has no effect on iOS or Web platforms.                                                                                                                                | <code>`timeout`</code> | 8.0.0 |
+| **`interval`**               | <code>number</code>  | Desired interval in milliseconds to receive location updates in `watchPosition`. For very low values of `interval` (a couple seconds or less), the platform may not guarantee timely location updates - they may take longer than specified. The platform may also be able to provide location updates faster than `interval`. You may use `minimumUpdateInterval` to control that behavior. For backwards compatibility with version 7.1.x, if no value is passed, the default value of this parameter is that of `timeout`. This parameter is only available for Android. It has no effect on iOS or Web platforms.                                                                                                                               | <code>`timeout`</code> | 8.0.0 |
 | **`enableLocationFallback`** | <code>boolean</code> | Whether to fall back to the Android framework's `LocationManager` in case Google Play Service's location settings checks fail. This can happen for multiple reasons - e.g. device has no Play Services or device has no network connection (Airplane Mode) If set to `false`, failures are propagated to the caller. Note that `LocationManager` may not be as effective as Google Play Services implementation. If the device's in airplane mode, only the GPS provider is used, which may take longer to return a location, depending on GPS signal. This means that to receive location in such circumstances, you may need to provide a higher timeout. This parameter is only available for Android. It has no effect on iOS or Web platforms. | <code>true</code>      | 8.0.0 |
 
 
@@ -255,3 +264,4 @@ The following table list all the plugin errors:
 | OS-PLUG-GLOC-0015 | Android      | Google Play Services error. |
 | OS-PLUG-GLOC-0016 | Android      | Location settings error. |
 | OS-PLUG-GLOC-0017 | Android      | Unable to retrieve location because device has both Network and Location turned off. |
+| OS-PLUG-GLOC-0018 | Android      | Location permissions are not declared in manifest. Make sure at least ACCESS_COARSE_LOCATION is declared in AndroidManifest.xml, and optionally ACCESS_FINE_LOCATION if you require precise location access. |

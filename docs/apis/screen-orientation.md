@@ -1,8 +1,8 @@
 ---
 title: Screen Orientation Capacitor Plugin API
 description: Screen Orientation APIは、画面の向きをロックおよびロック解除するメソッドを提供します。
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/screen-orientation/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/screen-orientation/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/next/screen-orientation/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/next/screen-orientation/src/definitions.ts
 sidebar_label: Screen Orientation
 ---
 

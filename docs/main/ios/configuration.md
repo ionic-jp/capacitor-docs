@@ -62,3 +62,21 @@ App`ディレクトリの名前を変更することはできませんが、**Ap
 ## ディープリンク (別名 ユニバーサルリンク)
 
 ディープリンクのガイドは、[こちら](/main/guides/deep-links.md)をご覧ください。
+
+## iPadOS 26
+
+iPadOS 26以降、Appleはデスクトップに近い操作性を実現する新しいウインドウコントロールを追加しました。これらのコントロールがアプリのインターフェースに重なる場合があります。
+
+![UIDesignRequiresCompatibility plist entry](../../../static/img/ipados-controls-overlap.png)
+
+これを修正するには、`Info.plist` に次のエントリを追加します。
+
+`UIDesignRequiresCompatibility = YES`
+
+![UIDesignRequiresCompatibility plist entry](../../../static/img/ipados-controls-plist.png)
+
+これにより、コントロールが重ならなくなります。
+
+![UIDesignRequiresCompatibility plist entry](../../../static/img/ipados-controls-fixed.png)
+
+これは、今後のCapacitorバージョンでウインドウコントロールに関する追加設定が導入されるまでの一時的な対処方法です。

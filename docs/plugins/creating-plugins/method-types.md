@@ -23,7 +23,7 @@ export interface MyData {
 export type MyPluginCallback = (message: MyData | null, err?: any) => void;
 
 export interface MyPlugin {
-  method1(): Promise<void>;
+  method1(): never;
   method2(): Promise<MyData>;
   method3(callback: MyPluginCallback): Promise<CallbackID>;
 }
@@ -31,7 +31,7 @@ export interface MyPlugin {
 
 ## Void の返り値
 
-`method1()` はデータを返さないことが期待される最も単純なケースです。Promise にエラーがないか確認することはできますが、解決された場合はその結果は無視されます。
+`method1()` はデータを返さないことが期待される最も単純なケースです。
 
 Android の場合、このようなメソッドにアノテーションを付けます:
 
@@ -41,7 +41,15 @@ public void method1(PluginCall call) {
 }
 ```
 
-iOS の場合、プラグインの `.m` ファイルでこのようにメソッドを宣言します。
+iOS の場合、プラグインの `.swift` ファイルで次のようにメソッドを宣言します。
+
+```swift
+public let pluginMethods: [CAPPluginMethod] = [
+    CAPPluginMethod(name: "method1", returnType: CAPPluginReturnNone)
+]
+```
+
+Objective-Cプラグインの場合は、`.m` ファイルで次のように宣言します。
 
 ```objc
 CAP_PLUGIN(MyPlugin, "MyPlugin",
@@ -61,7 +69,15 @@ public void method2(PluginCall call) {
 }
 ```
 
-iOS の場合、プラグインの `.m` ファイルでこのようにメソッドを宣言します:
+iOS の場合、プラグインの `.swift` ファイルで次のようにメソッドを宣言します。
+
+```swift
+public let pluginMethods: [CAPPluginMethod] = [
+    CAPPluginMethod(name: "method2", returnType: CAPPluginReturnPromise)
+]
+```
+
+Objective-Cプラグインの場合は、`.m` ファイルで次のように宣言します。
 
 ```objc
 CAP_PLUGIN(MyPlugin, "MyPlugin",
@@ -81,7 +97,15 @@ public void method3(PluginCall call) {
 }
 ```
 
-iOS の場合、プラグインの `.m` ファイルでこのようにメソッドを宣言します:
+iOS の場合、プラグインの `.swift` ファイルで次のようにメソッドを宣言します。
+
+```swift
+public let pluginMethods: [CAPPluginMethod] = [
+    CAPPluginMethod(name: "method3", returnType: CAPPluginReturnCallback)
+]
+```
+
+Objective-Cプラグインの場合は、`.m` ファイルで次のように宣言します。
 
 ```objc
 CAP_PLUGIN(MyPlugin, "MyPlugin",

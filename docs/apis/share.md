@@ -1,8 +1,8 @@
 ---
 title: Share Capacitor Plugin API
 description: Share APIは、ユーザーがインストールしている共有可能なアプリでコンテンツを共有するためのメソッドを提供します。
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/share/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/share/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/next/share/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/next/share/src/definitions.ts
 sidebar_label: Share
 ---
 

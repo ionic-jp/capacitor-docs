@@ -1,8 +1,8 @@
 ---
 title: App Capacitor Plugin API
 description: アプリAPIは、ハイレベルなアプリの状態とイベントを処理します。例えば、このAPIは、アプリがフォアグラウンドに入ったり出たりしたときにイベントを発行したり、ディープリンクを処理したり、他のアプリを開いたり、永続化されたプラグインの状態を管理したりします。
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/app/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/app/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/next/app/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/next/app/src/definitions.ts
 sidebar_label: App
 ---
 
@@ -51,6 +51,10 @@ npx cap sync
 
 `custom_url_scheme`の値は`strings.xml`に保存されます。Androidプラットフォームを追加すると、`@capacitor/cli`はアプリのパッケージ名をデフォルト値として追加しますが、`strings.xml`ファイルを編集することで変更できます。
 
+## Android の予測型「戻る」ジェスチャー
+
+Android の予測型「戻る」ジェスチャーを使用するには、`AndroidManifest.xml` の `<application>` に `android:enableOnBackInvokedCallback="true"` を指定する必要があります（Android 14の場合。Android 15以降ではデフォルトで有効です）。
+
 ## Example
 
 ```typescript
@@ -83,6 +87,7 @@ const checkAppLaunchUrl = async () => {
 | プロパティ                           | 型                 | 説明                                                                    | デフォルト            | Since |
 | ------------------------------ | -------------------- | ------------------------------------------------------------------------------ | ------------------ | ----- |
 | **`disableBackButtonHandler`** | <code>boolean</code> | プラグインのデフォルトの戻るボタン処理を無効にします。Androidのみで使用可能です。 | <code>false</code> | 7.1.0 |
+| **`enableEdgeGestureHandler`** | <code>boolean</code> | 起動時にプラグインのエッジジェスチャーハンドラーを有効にします。有効にすると、システムのエッジスワイプ（iOSの画面左端・右端からのパン、Androidの予測型「戻る」ジェスチャー）に対して `edgeGesture` イベントが発行されます。Androidでは、エッジジェスチャーハンドラーが有効な間、デフォルトの `backButton` ハンドラーは抑制されます。Androidの予測型「戻る」ジェスチャーとの連携にはAPI 34（Android 14）以降が必要です。それより前のバージョンでも設定は受け入れられますが、イベントは発行されません。また、Android 14では `AndroidManifest.xml` の `&lt;application&gt;` に `android:enableOnBackInvokedCallback="true"` を指定する必要があります（Android 15以降ではデフォルトで有効です）。 | <code>false</code> | 9.0.0 |
 
 ### 設定例
 
@@ -92,7 +97,8 @@ const checkAppLaunchUrl = async () => {
 {
   "plugins": {
     "App": {
-      "disableBackButtonHandler": true
+      "disableBackButtonHandler": true,
+      "enableEdgeGestureHandler": true
     }
   }
 }
@@ -109,6 +115,7 @@ const config: CapacitorConfig = {
   plugins: {
     App: {
       disableBackButtonHandler: true,
+      enableEdgeGestureHandler: true,
     },
   },
 };
@@ -127,13 +134,16 @@ export default config;
 * [`getState()`](#getstate)
 * [`getLaunchUrl()`](#getlaunchurl)
 * [`minimizeApp()`](#minimizeapp)
+* [`getAppLanguage()`](#getapplanguage)
 * [`toggleBackButtonHandler(...)`](#togglebackbuttonhandler)
+* [`toggleEdgeGestureHandler(...)`](#toggleedgegesturehandler)
 * [`addListener('appStateChange', ...)`](#addlistenerappstatechange-)
 * [`addListener('pause', ...)`](#addlistenerpause-)
 * [`addListener('resume', ...)`](#addlistenerresume-)
 * [`addListener('appUrlOpen', ...)`](#addlistenerappurlopen-)
 * [`addListener('appRestoredResult', ...)`](#addlistenerapprestoredresult-)
 * [`addListener('backButton', ...)`](#addlistenerbackbutton-)
+* [`addListener('edgeGesture', ...)`](#addlisteneredgegesture-)
 * [`removeAllListeners()`](#removealllisteners)
 * [Interfaces](#interfaces)
 * [Type Aliases](#type-aliases)
@@ -219,6 +229,21 @@ Only available for Android.
 --------------------
 
 
+### getAppLanguage()
+
+```typescript
+getAppLanguage() => Promise<AppLanguageCode>
+```
+
+Get the app specific language locale code.
+
+**Returns:** <code>Promise&lt;<a href="#applanguagecode">AppLanguageCode</a>&gt;</code>
+
+**Since:** 8.1.0
+
+--------------------
+
+
 ### toggleBackButtonHandler(...)
 
 ```typescript
@@ -234,6 +259,36 @@ Only available for Android.
 | **`options`** | <code><a href="#togglebackbuttonhandleroptions">ToggleBackButtonHandlerOptions</a></code> |
 
 **Since:** 7.1.0
+
+--------------------
+
+
+### toggleEdgeGestureHandler(...)
+
+```typescript
+toggleEdgeGestureHandler(options: ToggleEdgeGestureHandlerOptions) => Promise<void>
+```
+
+Enables or disables the plugin's edge gesture handling at runtime.
+
+When enabled, the plugin installs platform edge-gesture recognizers
+and begins emitting `edgeGesture` events. When disabled, the
+recognizers are removed and no further events are emitted.
+
+On Android, enabling the edge gesture handler temporarily disables
+the default `backButton` handler; disabling it restores the previous
+back button handler state. The Android predictive-back integration
+requires API 34 (Android 14) or later; on earlier versions the call
+resolves but no events will be emitted. Android predictive back also
+requires `android:enableOnBackInvokedCallback="true"` on
+`&lt;application&gt;` in your `AndroidManifest.xml` (on Android 14; default
+on Android 15+).
+
+| Param         | Type                                                                                        |
+| ------------- | ------------------------------------------------------------------------------------------- |
+| **`options`** | <code><a href="#toggleedgegesturehandleroptions">ToggleEdgeGestureHandlerOptions</a></code> |
+
+**Since:** 9.0.0
 
 --------------------
 
@@ -395,6 +450,38 @@ If you want to close the app, call `App.exitApp()`.
 --------------------
 
 
+### addListener('edgeGesture', ...)
+
+```typescript
+addListener(eventName: 'edgeGesture', listenerFunc: EdgeGestureListener) => Promise<PluginListenerHandle>
+```
+
+Listen for system edge-swipe gestures.
+
+On iOS this fires for left- and right-edge screen pans tracked by
+`UIScreenEdgePanGestureRecognizer`. On Android this fires for the
+predictive back gesture (requires Android 14 / API 34 or later).
+
+The edge gesture handler must be active for events to fire; enable
+it via the `enableEdgeGestureHandler` configuration option or at
+runtime via `toggleEdgeGestureHandler({ enabled: true })`.
+
+Each gesture produces a sequence of events: a single `start`, zero
+or more `progress`, and then either `commit` (the gesture completed)
+or `cancel` (the gesture was abandoned).
+
+| Param              | Type                                                                |
+| ------------------ | ------------------------------------------------------------------- |
+| **`eventName`**    | <code>'edgeGesture'</code>                                          |
+| **`listenerFunc`** | <code><a href="#edgegesturelistener">EdgeGestureListener</a></code> |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+**Since:** 9.0.0
+
+--------------------
+
+
 ### removeAllListeners()
 
 ```typescript
@@ -435,11 +522,25 @@ Remove all native listeners for this plugin
 | **`url`** | <code>string</code> | The url used to open the app. | 1.0.0 |
 
 
+#### AppLanguageCode
+
+| Prop        | Type                | Description                           | Since |
+| ----------- | ------------------- | ------------------------------------- | ----- |
+| **`value`** | <code>string</code> | Two or Three character language code. | 8.1.0 |
+
+
 #### ToggleBackButtonHandlerOptions
 
 | Prop          | Type                 | Description                                                          | Since |
 | ------------- | -------------------- | -------------------------------------------------------------------- | ----- |
 | **`enabled`** | <code>boolean</code> | Indicates whether to enable or disable default back button handling. | 7.1.0 |
+
+
+#### ToggleEdgeGestureHandlerOptions
+
+| Prop          | Type                 | Description                                                      | Since |
+| ------------- | -------------------- | ---------------------------------------------------------------- | ----- |
+| **`enabled`** | <code>boolean</code> | Whether to enable or disable the plugin's edge gesture handling. | 9.0.0 |
 
 
 #### PluginListenerHandle
@@ -476,6 +577,17 @@ Remove all native listeners for this plugin
 | **`canGoBack`** | <code>boolean</code> | Indicates whether the browser can go back in history. False when the history stack is on the first entry. | 1.0.0 |
 
 
+#### EdgeGestureListenerEvent
+
+| Prop            | Type                                                       | Description                                                                                                                                                                                                                                                                                                                                                                                      | Since |
+| --------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- |
+| **`phase`**     | <code>'start' \| 'progress' \| 'cancel' \| 'commit'</code> | The current phase of the edge gesture. - `start`: the user has initiated an edge swipe. - `progress`: the user is moving their finger; emitted continuously during the gesture. - `commit`: the user released the gesture and the system accepted it (for example, a back navigation should occur). - `cancel`: the user released the gesture without committing it, or the system cancelled it. | 9.0.0 |
+| **`progress`**  | <code>number</code>                                        | How far the gesture has progressed, normalized between `0` and `1`. On `start` this is the initial progress reported by the system. On `progress` it updates as the user drags. On `commit` and `cancel` it reports the last observed progress value.                                                                                                                                            | 9.0.0 |
+| **`swipeEdge`** | <code>'none' \| 'left' \| 'right'</code>                   | Which screen edge the gesture originated from. On iOS this is `'left'` or `'right'` (left/right screen-edge pans are tracked). On Android this reflects the value reported by the predictive-back system and may also be `'none'` when the platform does not report a specific edge.                                                                                                             | 9.0.0 |
+| **`touchX`**    | <code>number</code>                                        | X coordinate of the touch that initiated or is driving the gesture. On iOS the value is in points relative to the WebView. On Android the value is provided by the platform's `BackEvent.getTouchX()`.                                                                                                                                                                                           | 9.0.0 |
+| **`touchY`**    | <code>number</code>                                        | Y coordinate of the touch that initiated or is driving the gesture. On iOS the value is in points relative to the WebView. On Android the value is provided by the platform's `BackEvent.getTouchY()`.                                                                                                                                                                                           | 9.0.0 |
+
+
 ### Type Aliases
 
 
@@ -497,5 +609,10 @@ Remove all native listeners for this plugin
 #### BackButtonListener
 
 <code>(event: <a href="#backbuttonlistenerevent">BackButtonListenerEvent</a>): void</code>
+
+
+#### EdgeGestureListener
+
+<code>(event: <a href="#edgegesturelistenerevent">EdgeGestureListenerEvent</a>): void</code>
 
 </docgen-api>

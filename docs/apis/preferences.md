@@ -1,8 +1,8 @@
 ---
 title: Preferences Capacitor Plugin API
 description: Preferences APIは、軽量なデータのためのシンプルなキー/バリューの永続ストアを提供します。
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/preferences/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/preferences/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/next/preferences/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/next/preferences/src/definitions.ts
 sidebar_label: Preferences
 ---
 

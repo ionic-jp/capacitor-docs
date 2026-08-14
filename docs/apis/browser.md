@@ -1,8 +1,8 @@
 ---
 title: Browser Capacitor Plugin API
 description: ブラウザAPI は、アプリ内のブラウザを開き、ブラウザのイベントをsubscribeする機能を提供します
-custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/main/browser/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/main/browser/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-plugins/blob/next/browser/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-plugins/blob/next/browser/src/definitions.ts
 sidebar_label: Browser
 ---
 
@@ -10,7 +10,7 @@ sidebar_label: Browser
 
 ブラウザAPI は、アプリ内のブラウザを開き、ブラウザのイベントをsubscribeする機能を提供します。
 
-iOSでは、`SFSafariViewController`を使用しており、主要なOAuthサービスのアプリ内ブラウザの要件に準拠しています。
+iOSでは、`SFSafariViewController`を使用します。
 
 ## Install
 
@@ -76,9 +76,7 @@ Open a page with the specified options.
 close() => Promise<void>
 ```
 
-Web & iOS only: Close an open browser window.
-
-No-op on other platforms.
+Close an open browser window.
 
 **Since:** 1.0.0
 

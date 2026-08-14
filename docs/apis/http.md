@@ -1,8 +1,8 @@
 ---
 title: Http Capacitor Plugin API
 description: Capacitor Http APIは、`fetch`と`XMLHttpRequest`をネイティブライブラリを使用するようにパッチすることでネイティブのHTTPサポートを提供します。
-custom_edit_url: https://github.com/ionic-team/capacitor/blob/main/core/http.md
-editApiUrl: https://github.com/ionic-team/capacitor/blob/main/core/src/core-plugins.ts
+custom_edit_url: https://github.com/ionic-team/capacitor/blob/next/core/http.md
+editApiUrl: https://github.com/ionic-team/capacitor/blob/next/core/src/core-plugins.ts
 sidebar_label: Http
 ---
 

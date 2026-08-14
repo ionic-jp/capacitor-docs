@@ -1,8 +1,8 @@
 ---
 title: Keyboard Capacitor Plugin API
 description: Keyboard APIは、キーボードの表示と可視性の制御、およびキーボードの表示・非表示時のイベントトラッキングを提供します。
-custom_edit_url: https://github.com/ionic-team/capacitor-keyboard/blob/main/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-keyboard/blob/main/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-keyboard/blob/next/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-keyboard/blob/next/src/definitions.ts
 sidebar_label: Keyboard
 ---
 
@@ -48,6 +48,7 @@ iOSでは、キーボードは以下のオプションで設定できます：
 | **`resize`**             | <code><a href="#keyboardresize">KeyboardResize</a></code> | キーボードが表示されたときのアプリのリサイズ方法を設定します。iOSのみで使用可能です。                                                                                                                                                                                                                            | <code>native</code> | 1.0.0 |
 | **`style`**              | <code><a href="#keyboardstyle">KeyboardStyle</a></code>   | アプリがダーク/ライトテーマの変更をサポートしていない場合、キーボードスタイルを上書きします。設定されていない場合、キーボードスタイルはデバイスの外観に依存します。iOSのみで使用可能です。                                                                                                                                     |                     | 1.0.0 |
 | **`resizeOnFullScreen`** | <code>boolean</code>                                      | アプリがフルスクリーンの場合（例：StatusBarプラグインを使用してステータスバーをオーバーレイしている場合）、キーボードがWebViewをリサイズできないAndroidのバグがあります。この設定をtrueに設定すると、アプリがフルスクリーンでもWebViewをリサイズするワークアラウンドが追加されます。Androidのみで使用可能です。 |                     | 1.1.0 |
+| **`autoBackdropColor`**  | <code>'off' \| 'auto' \| 'dom'</code>                     | キーボード表示時の背景色の自動更新を制御します。`'off'` — 背景色を自動更新しません。`'auto'` — Capacitor設定の `backgroundColor` を使用し、未設定の場合はWebアプリのDOM bodyの背景から色を取得します。`'dom'` — `backgroundColor` 設定を無視し、常にWebアプリのDOM bodyの背景から色を取得します。DOMから解決可能な背景色を取得できない場合、背景は変更されません。iOSのみで使用可能です。 | <code>"off"</code> | 8.0.4 |
 
 ### 設定例
 
@@ -59,7 +60,8 @@ iOSでは、キーボードは以下のオプションで設定できます：
     "Keyboard": {
       "resize": "body",
       "style": "DARK",
-      "resizeOnFullScreen": true
+      "resizeOnFullScreen": true,
+      "autoBackdropColor": "auto"
     }
   }
 }
@@ -79,6 +81,7 @@ const config: CapacitorConfig = {
       resize: KeyboardResize.Body,
       style: KeyboardStyle.Dark,
       resizeOnFullScreen: true,
+      autoBackdropColor: 'auto'
     },
   },
 };
