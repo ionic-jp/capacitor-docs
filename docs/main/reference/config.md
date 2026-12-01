@@ -14,7 +14,7 @@ Capacitor の Config ファイルは、Capacitor ツールの高レベルオプ�
 以下は、`capacitor.config.ts` ファイルの例です:
 
 ```typescript
-import { CapacitorConfig } from '@capacitor/cli';
+import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.company.appname',
@@ -26,6 +26,10 @@ export default config;
 ```
 
 プロジェクトで TypeScript を使用していない場合は、同じように `capacitor.config.json` ファイルを使用できます。
+
+## ES modules
+
+`capacitor.config.ts` and `capacitor.config.js` can use `import.meta` and top-level `await`. A `capacitor.config.ts` that uses them must import `CapacitorConfig` with `import type`, as in the example above. If your `package.json` sets `"type": "module"`, a `capacitor.config.js` must use `export default` instead of `module.exports`.
 
 ## スキーマ
 
@@ -118,6 +122,15 @@ export interface CapacitorConfig {
    * @default true
    */
   initialFocus?: boolean;
+
+  /**
+   * If set, will include Cordova support libraries regardless
+   * of whether or not they are needed by plugins.
+   *
+   * @since 9.0.0
+   * @default false
+   */
+  forceCordovaInclusion?: boolean;
 
   android?: {
     /**
@@ -663,6 +676,13 @@ export interface CapacitorConfig {
      *
      * On Android, all cleartext traffic is disabled by default as of API 28.
      *
+     * When enabled, the CLI sets `cleartextTrafficPermitted="true"` on the `<base-config>` of the app's
+     * `network-security-config.xml` (`android/app/src/main/res/xml/`), creating the file and the
+     * `android:networkSecurityConfig` manifest reference if the app has none. If the app already has its own
+     * network security config, only that attribute is changed. Other settings, such as a `<domain-config>`
+     * that disallows cleartext for specific domains, are left as they are and still apply.
+     * The change is reverted when the option is disabled.
+     *
      * This is intended for use with live-reload servers where unencrypted HTTP
      * traffic is often used.
      *
@@ -806,13 +826,33 @@ export interface PluginsConfig {
      *
      * This option is only supported on Android.
      *
-     * `css` = Injects CSS variables (`--safe-area-inset-*`) containing correct safe area inset values into the webview.
+     * `native` = (recommended) For older Chromium versions (< v140) this embeds the webview with padding and sets the `env(safe-area-inset-*)` variables to `0px`. For newer Chromium versions (>= v140) this makes sure the webview adheres to the `viewport-fit` meta tag. If set to `viewport-fit="cover"` this will make the webview edge-to-edge and the `env(safe-area-inset-*)` variables will contain the correct values. With those values you could set padding for example to make sure the webview is shown correctly.
      *
-     * `disable` = Disable CSS variables injection.
+     * `css` = This is the same as `native`, but it also injects CSS variables (`--safe-area-inset-*`) containing correct safe area inset values into the webview.
      *
-     * @default "css"
+     * `disable` = (not recommended) Disable safe area insets handling completely.
+     * This shifts the responsibility from Capacitor to your own code to handle the insets.
+     * Be aware that this might result in a visually broken UI if your native app code and the content loaded into the webview do not correctly handle safe area insets.
+     *
+     * @default "native"
      */
-    insetsHandling?: 'css' | 'disable';
+    insetsHandling?: 'native' | 'css' | 'disable';
+
+    /**
+     * Set an initial value for the to be detected `viewport-fit=` meta tag value.
+     * For most apps that support edge-to-edge this value will eventually be `cover`.
+     * Therefore you might want to set this value to `cover` to help prevent layout jumps and glitches.
+     * If you know the value to be `cover` initially, you can set it here.
+     * The value will always end up correctly, no matter what you set here,
+     * as long as `insetsHandling` is set to `native` or `css`.
+     * It only exists to help prevent layout jumps and glitches.
+     *
+     * This option is only supported on Android.
+     *
+     * @default undefined
+     */
+    initialViewportFitValueHint?: 'auto' | 'contain' | 'cover';
+
     /**
      * The style of the text and icons of the system bars.
      *

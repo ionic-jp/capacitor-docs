@@ -196,7 +196,7 @@ iOS の設定には、サイトアソシエーションファイルの作成と�
 
 ### サイトアソシエーションファイルの作成
 
-まず、[Apple Developer site](https://developer.apple.com)にログインします。Certificates, Identifiers, & Profiles」セクションに移動し、アプリの識別子を選択します。Team IDとBundle IDをメモし、Capabilitiesで "Associated Domains "をトグルし、保存します。
+まず、[Apple Developer サイト](https://developer.apple.com)にログインし、「Certificates, Identifiers & Profiles」でアプリの識別子を選択します。App ID Prefix（通常は Team ID と同じ）と Bundle ID を控え、「Capabilities」で「Associated Domains」を有効にして保存します。
 
 ![iOS Identifier Config](../../../static/img/v6/docs/guides/deep-links/ios-config.png)
 
@@ -204,7 +204,7 @@ iOS の設定には、サイトアソシエーションファイルの作成と�
 
 > 注意: JSONファイルであるにもかかわらず、拡張子を付けて保存しないでください。
 
-以下に、`apple-app-site-association`ファイルの例を示します。TEAMID.BUNDLEID` は必ず自分の ID に置き換えてください（例: `8L65AZE66A.com.netkosoft.beerswift` ）。
+以下は `apple-app-site-association` ファイルの例です。`APPIDPREFIX.BUNDLEID` を自分の App ID Prefix と Bundle ID に置き換えてください（例: `8L65AZE66A.com.netkosoft.beerswift`）。
 
 ```json
 {
@@ -212,7 +212,7 @@ iOS の設定には、サイトアソシエーションファイルの作成と�
     "apps": [],
     "details": [
       {
-        "appID": "TEAMID.BUNDLEID",
+        "appID": "APPIDPREFIX.BUNDLEID",
         "paths": ["*"]
       }
     ]

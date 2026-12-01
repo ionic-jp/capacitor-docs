@@ -68,7 +68,8 @@ public class EchoPlugin extends Plugin {
 
 各プラグインメソッドは、クライアントからプラグインメソッド呼び出しの全ての情報を含む `com.getcapacitor.PluginCall` のインスタンスを受け取ります。
 
-クライアントは、number、text、booleans、オブジェクト、配列など、JSON でシリアライズ可能な任意のデータを送信することができます。このデータ には、コールインスタンスの `options` フィールド、または `getString` や `getObject` などの便利なメソッドでアクセスすることができます。
+クライアントは、数値、テキスト、真偽値、オブジェクト、配列など、JSON でシリアライズできる任意のデータを送信できます。
+このデータは、呼び出しインスタンスの `getData` フィールド、または `getString` や `getObject` などの便利なメソッドで取得できます。
 
 例えば、メソッドに渡されるデータを取得する方法は以下の通りだとします:
 
@@ -138,7 +139,7 @@ public void load() {
 
 ### アノテーションの変更
 
-> まだ `@NativePlugin` をお使いですか？ [アップグレードガイド](/main/updating/plugins/3-0.md#use-the-new-capacitorplugin-annotation) を参照して、`@CapacitorPlugin` に切り替えてください。
+> `@NativePlugin` アノテーションは Capacitor 9 で削除されました。プラグインで使用している場合は、[アップグレードガイド](/main/updating/plugins/3-0.md#use-the-new-capacitorplugin-annotation)を参照して `@CapacitorPlugin` に切り替えてください。
 
 ```diff
  @CapacitorPlugin(
