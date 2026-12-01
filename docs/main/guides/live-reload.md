@@ -76,24 +76,24 @@ Alternatively to setting `url` in `capacitor.config.json`, you can set the live 
 npx cap run --url http://192.168.1.68:8100
 ```
 
-## Live Reload on Android 17
+## Android 17 の Live Reload
 
-On Android 17 (API level 37), apps that target API 37 can't connect to devices on the local network unless they hold the `ACCESS_LOCAL_NETWORK` permission. Live Reload can load your app from your computer's address on the local network, so this applies to it too. It affects both `server.url` in `capacitor.config.json` and `npx cap run --url`, including the `server` entry that the CLI creates for you.
+Android 17（API レベル 37）では、API 37 を対象とするアプリが LAN 上のデバイスに接続するには `ACCESS_LOCAL_NETWORK` 権限が必要です。Live Reload で開発用コンピューターの LAN アドレスからアプリを読み込む場合も対象です。`capacitor.config.json` の `server.url` と `npx cap run --url` の両方に適用され、CLI が作成する `server` 設定も含まれます。
 
-Without the permission, the Web View can't load the page and shows `net::ERR_LOCAL_NETWORK_PERMISSION_MISSING`. Android doesn't show a permission dialog, because the page that would request the permission is the one that fails to load. A cached copy of the page can still load, so clear your app's data if you're not sure whether the permission is in effect.
+権限がないと、Web View はページを読み込めず `net::ERR_LOCAL_NETWORK_PERMISSION_MISSING` を表示します。権限要求を行うページ自体が開かないため、Android の権限ダイアログも表示されません。キャッシュしたページは開けることがあるため、権限が有効かを確かめるにはアプリのデータを消去してください。
 
-When you use `npx cap run android --url`, the CLI sets this up for you on devices running Android 17 or later. It declares the permission in the app only while it builds, so your `AndroidManifest.xml` is left as it was. After installing the app it grants the permission with `adb` and restarts the app so the page loads. This doesn't add the permission to your project, so your app still needs to declare and request it itself to reach the local network outside of live reload.
+Android 17 以降で `npx cap run android --url` を使うと、CLI が設定を行います。権限はビルド中だけ宣言され、プロジェクトの `AndroidManifest.xml` は元のままです。インストール後、CLI は `adb` で権限を付与し、アプリを再起動してページを読み込みます。Live Reload 以外で LAN に接続する場合は、アプリ自身で権限を宣言・要求する必要があります。
 
-If you don't use `--url`, for example because you set `server.url` in `capacitor.config.json` and run the app from Android Studio, use one of the following workarounds:
+`capacitor.config.json` で `server.url` を指定し、Android Studio から実行する場合など、`--url` を使わない場合は次のどちらかを行います。
 
-- **Grant the permission with `adb`.** Your app must declare the permission in `AndroidManifest.xml` for this to work. Run the following once the app is installed, replacing `com.example.app` with your app's package ID:
+- **`adb` で権限を付与する。** あらかじめ `AndroidManifest.xml` に権限を宣言してください。インストール後、`com.example.app` をアプリのパッケージ ID に置き換えて次を実行します。
 
   ```bash
   adb shell pm grant com.example.app android.permission.ACCESS_LOCAL_NETWORK
   ```
 
-  The permission is revoked again if you clear the app's data or uninstall the app, so run the command again after that.
+  アプリのデータを消去したりアンインストールしたりすると権限が取り消されるため、その後はコマンドを再実行してください。
 
-- **Grant the permission in the device settings.** Open **Settings** > **Apps** > your app > **Permissions** > **Nearby devices** and choose **Allow**. The permission appears there when your app declares it in `AndroidManifest.xml`, even if the app never requests it at runtime. The exact menu names can vary by device.
+- **端末の設定で権限を付与する。** **設定** > **アプリ** > 対象アプリ > **権限** > **付近のデバイス** を開き、**許可**を選択します。`AndroidManifest.xml` に宣言していれば、実行時にまだ要求していなくても設定に表示されます。メニュー名は端末によって異なる場合があります。
 
-Apps that load their content from a local network address in production, by setting `server.url` to one, have the same restriction. Their users have to grant the permission in the device settings. See [Accessing Devices on the Local Network](/main/android/configuration.md#accessing-devices-on-the-local-network) for more about the permission.
+本番環境で `server.url` にローカルアドレスを指定してコンテンツを読み込むアプリにも同じ制限があり、ユーザーが端末の設定で権限を付与する必要があります。詳しくは[ローカルネットワーク上のデバイスへのアクセス](/main/android/configuration.md#ローカルネットワーク上のデバイスへのアクセス)を参照してください。

@@ -23,30 +23,30 @@ With Node installed, you can get started with creating Progressive Web Applicati
 
 ### npm 12
 
-npm 12 changes two defaults that affect Capacitor projects. If you use yarn or pnpm, this section doesn't apply.
+npm 12 では、Capacitor プロジェクトに影響するデフォルトの動作が2つ変わりました。yarn または pnpm を使う場合、この節の手順は不要です。
 
-#### Blocked install scripts
+#### インストールスクリプトのブロック
 
-npm 12 doesn't run the install scripts of your dependencies until you approve them. `npm install` still succeeds, so the first sign of a problem is usually a failed build or a feature that doesn't work at runtime.
+npm 12 では、承認するまで依存パッケージのインストールスクリプトが実行されません。`npm install` 自体は成功するため、ビルドの失敗や実行時に一部機能が動作しないことで初めて気付く場合があります。
 
-With Capacitor CLI 8.6.0 or later, run `npx cap doctor` to list the packages whose install scripts npm blocked. To allow them, approve each package, then rebuild:
+Capacitor CLI 8.6.0 以降では、`npx cap doctor` で npm がインストールスクリプトをブロックしたパッケージを確認できます。各パッケージを承認してから再ビルドしてください。
 
 ```bash
 npm install-scripts approve <package>
 npm rebuild
 ```
 
-Approving a package doesn't run its scripts, so don't skip `npm rebuild`. Approvals are pinned to an exact version, so repeat this after upgrading the package.
+承認だけではスクリプトは実行されないので、`npm rebuild` を実行してください。承認はバージョン単位のため、パッケージの更新後は同じ手順を繰り返します。
 
-#### Git dependencies
+#### Git の依存関係
 
-npm 12 refuses to install packages from git repositories and fails with `EALLOWGIT`. To try a Capacitor fix before it's released, install the `nightly` version from npm instead of installing from GitHub:
+npm 12 は Git リポジトリからのインストールを拒否し、`EALLOWGIT` エラーを返します。リリース前の Capacitor の修正を試すには、GitHub の代わりに npm の `nightly` 版をインストールします。
 
 ```bash
 npm install @capacitor/core@nightly
 ```
 
-If you genuinely need a git dependency, pass `--allow-git=root` to allow the git dependencies listed in your project's `package.json`.
+Git の依存関係が必要な場合は、`--allow-git=root` を渡し、プロジェクトの `package.json` に記載した Git 依存関係を許可します。
 
 ## iOS Requirements
 

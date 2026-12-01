@@ -16,7 +16,7 @@ Capacitor Android apps are configured and managed through Android Studio.
 
 ## Android Support
 
-API 26+ (Android 8 or later) is supported. Capacitor requires an Android WebView with Chrome version 60 or later. On Android 8-9, [Google Chrome](https://play.google.com/store/apps/details?id=com.android.chrome) provides the WebView. On Android 10+ Capacitor uses the [Android System WebView](https://play.google.com/store/apps/details?id=com.google.android.webview).
+API 26 以降（Android 8 以降）に対応しています。Capacitor には Chrome 60 以降の Android WebView が必要です。Android 8～9 では [Google Chrome](https://play.google.com/store/apps/details?id=com.android.chrome) が WebView を提供し、Android 10 以降では [Android System WebView](https://play.google.com/store/apps/details?id=com.google.android.webview) を使用します。
 
 ## Adding the Android Platform
 
@@ -46,7 +46,7 @@ Alternatively, you can open Android Studio and import the `android/` directory a
 
 You can either run your app on the command-line or with Android Studio.
 
-> To use an Android Emulator you must use an API 26+ system image. The System WebView does not automatically update on emulators. Physical devices should work as low as API 26 as long as their System WebView is updated.
+> Android エミュレーターには API 26 以降のシステムイメージが必要です。エミュレーターの System WebView は自動更新されません。実機は API 26 でも、System WebView が更新されていれば動作します。
 
 ### Running on the Command-Line
 

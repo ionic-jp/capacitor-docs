@@ -16,8 +16,8 @@ Capacitor can target virtually any device with our official and community platfo
 ### Official Platforms
 
 Capacitor officially supports the following platforms:
-- iOS 16+
-- Android 8+
+- iOS 16 以降
+- Android 8 以降
   - Requires Chrome WebView 60+
 - Modern Web Browsers
   - Chrome

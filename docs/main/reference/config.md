@@ -27,9 +27,9 @@ export default config;
 
 プロジェクトで TypeScript を使用していない場合は、同じように `capacitor.config.json` ファイルを使用できます。
 
-## ES modules
+## ES モジュール
 
-`capacitor.config.ts` and `capacitor.config.js` can use `import.meta` and top-level `await`. A `capacitor.config.ts` that uses them must import `CapacitorConfig` with `import type`, as in the example above. If your `package.json` sets `"type": "module"`, a `capacitor.config.js` must use `export default` instead of `module.exports`.
+`capacitor.config.ts` と `capacitor.config.js` では、`import.meta` とトップレベルの `await` を使用できます。`capacitor.config.ts` で使う場合は、上の例のように `import type` で `CapacitorConfig` をインポートしてください。`package.json` に `"type": "module"` がある場合、`capacitor.config.js` では `module.exports` の代わりに `export default` を使用します。
 
 ## スキーマ
 
@@ -124,8 +124,8 @@ export interface CapacitorConfig {
   initialFocus?: boolean;
 
   /**
-   * If set, will include Cordova support libraries regardless
-   * of whether or not they are needed by plugins.
+   * 有効にすると、プラグインが必要とするかどうかにかかわらず、
+   * Cordova のサポートライブラリを組み込みます。
    *
    * @since 9.0.0
    * @default false
@@ -676,12 +676,12 @@ export interface CapacitorConfig {
      *
      * On Android, all cleartext traffic is disabled by default as of API 28.
      *
-     * When enabled, the CLI sets `cleartextTrafficPermitted="true"` on the `<base-config>` of the app's
-     * `network-security-config.xml` (`android/app/src/main/res/xml/`), creating the file and the
-     * `android:networkSecurityConfig` manifest reference if the app has none. If the app already has its own
-     * network security config, only that attribute is changed. Other settings, such as a `<domain-config>`
-     * that disallows cleartext for specific domains, are left as they are and still apply.
-     * The change is reverted when the option is disabled.
+     * 有効にすると、CLI はアプリの `network-security-config.xml`（`android/app/src/main/res/xml/`）の
+     * `<base-config>` に `cleartextTrafficPermitted="true"` を設定します。ファイルと
+     * マニフェストの `android:networkSecurityConfig` 参照がなければ作成します。すでに独自の
+     * ネットワークセキュリティ設定があれば、この属性だけを変更します。特定のドメインの平文通信を禁止する
+     * `<domain-config>` など、それ以外の設定は引き続き適用されます。
+     * このオプションを無効にすると変更が元に戻ります。
      *
      * This is intended for use with live-reload servers where unencrypted HTTP
      * traffic is often used.
@@ -826,28 +826,28 @@ export interface PluginsConfig {
      *
      * This option is only supported on Android.
      *
-     * `native` = (recommended) For older Chromium versions (< v140) this embeds the webview with padding and sets the `env(safe-area-inset-*)` variables to `0px`. For newer Chromium versions (>= v140) this makes sure the webview adheres to the `viewport-fit` meta tag. If set to `viewport-fit="cover"` this will make the webview edge-to-edge and the `env(safe-area-inset-*)` variables will contain the correct values. With those values you could set padding for example to make sure the webview is shown correctly.
+     * `native`（推奨）: Chromium 140 未満では WebView にパディングを設け、`env(safe-area-inset-*)` を `0px` に設定します。140 以降では WebView が `viewport-fit` メタタグに従います。`viewport-fit="cover"` の場合は画面の端まで表示され、`env(safe-area-inset-*)` に正しい値が入ります。たとえば、この値をパディングに使って表示を調整できます。
      *
-     * `css` = This is the same as `native`, but it also injects CSS variables (`--safe-area-inset-*`) containing correct safe area inset values into the webview.
+     * `css`: `native` と同様の処理に加え、正しいセーフエリアのインセットを持つ CSS 変数（`--safe-area-inset-*`）を WebView に注入します。
      *
-     * `disable` = (not recommended) Disable safe area insets handling completely.
-     * This shifts the responsibility from Capacitor to your own code to handle the insets.
-     * Be aware that this might result in a visually broken UI if your native app code and the content loaded into the webview do not correctly handle safe area insets.
+     * `disable`（非推奨）: セーフエリアのインセット処理を完全に無効にします。
+     * この場合、アプリのコードでインセットを処理する必要があります。
+     * ネイティブコードと WebView のコンテンツでセーフエリアを正しく処理しないと、表示が崩れる場合があります。
      *
      * @default "native"
      */
     insetsHandling?: 'native' | 'css' | 'disable';
 
     /**
-     * Set an initial value for the to be detected `viewport-fit=` meta tag value.
-     * For most apps that support edge-to-edge this value will eventually be `cover`.
-     * Therefore you might want to set this value to `cover` to help prevent layout jumps and glitches.
-     * If you know the value to be `cover` initially, you can set it here.
-     * The value will always end up correctly, no matter what you set here,
-     * as long as `insetsHandling` is set to `native` or `css`.
-     * It only exists to help prevent layout jumps and glitches.
+     * 検出対象のメタタグ `viewport-fit=` に初期値を設定します。
+     * エッジツーエッジに対応する多くのアプリでは、最終的な値は `cover` です。
+     * 初期値を `cover` にすると、レイアウトのずれやちらつきを抑えられます。
+     * 起動時から `cover` になることが分かっている場合は、ここで指定してください。
+     * ここで指定した値にかかわらず、最終的には検出された正しい値が使われます。
+     * そのためには `insetsHandling` が `native` または `css` である必要があります。
+     * この初期値はレイアウトのずれやちらつきを抑えるためだけに使われます。
      *
-     * This option is only supported on Android.
+     * Android 専用のオプションです。
      *
      * @default undefined
      */

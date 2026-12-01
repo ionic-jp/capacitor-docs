@@ -120,13 +120,13 @@ Androidでは、Capacitorがプラグインを見つけられない場合やWebV
 
 それでも「Plugin not implemented」エラーが発生する場合は、Service Workerを使用していないことを確認してください。Service WorkerはCapacitorとプラグインのコードの注入を妨げます。Service Workerを使用したい場合は、[この回避策](https://github.com/ionic-team/capacitor/issues/1655#issuecomment-579229390)を使用して注入を機能させることができます。
 
-## R8 の使用 {#using-r8}
+## R8 の使用
 
 R8 は、`app/build.gradle` の release ブロックで `minifyEnabled` が `true` のときに、アプリのコードを縮小・最適化・難読化します。Capacitor 9 のアプリではデフォルトで有効です。無効にするには `minifyEnabled false` を設定します。
 
 Capacitor と公式プラグインには必要なルールが同梱されているため、ほとんどのアプリで独自のルールは不要です。R8 はリリースビルドでのみ動作するので、公開前にリリースビルドでテストしてください。
 
-### リリースビルドでのみ問題が起きる場合 {#when-something-fails-only-in-release}
+### リリースビルドでのみ問題が起きる場合
 
 R8 は、名前で参照されるクラス、ネイティブコードから呼び出されるコード、`@SerializedName` のない Gson モデルなど、使用を検出できないコードを削除または改名します。エラーに表示されるクラスを特定し、`app/proguard-rules.pro` にそのクラスを保持するルールを追加します。
 
@@ -138,7 +138,7 @@ R8 は、名前で参照されるクラス、ネイティブコードから呼�
 
 リリースビルドが「Missing classes」で失敗した場合は、R8 が `app/build/outputs/mapping/release/missing_rules.txt` に出力したルールを追加します。
 
-### 古い保持ルールを使うライブラリ {#libraries-with-old-keep-rules}
+### 古い保持ルールを使うライブラリ
 
 AGP 9 では、クラスを保持しても、そのコンストラクタは自動的には保持されません。次のライブラリの旧バージョンは以前の挙動に依存しているため、R8 を有効にすると実行時にエラーが発生します。アプリの依存関係に含まれている場合は、ライブラリを更新するか、該当するルールを `app/proguard-rules.pro` に追加してください。
 
@@ -150,11 +150,11 @@ AGP 9 では、クラスを保持しても、そのコンストラクタは自�
 
 ほかのライブラリで同じ問題が起きた場合は、クラスのみを保持する既存のルールを `app/proguard-rules.pro` にコピーし、そこに `{ <init>(); }` を追加します。
 
-### スタックトレース {#stack-traces}
+### スタックトレース
 
 R8 はクラス名・メソッド名の対応表を `app/build/outputs/mapping/release/mapping.txt` に出力し、Google Play が読み取れるよう AAB に含めます。Crashlytics の Gradle プラグインもこの対応表をアップロードします。自分でスタックトレースを復元するには [retrace](https://developer.android.com/tools/retrace) を使用します。
 
-### リソースの縮小 {#resource-shrinking}
+### リソースの縮小
 
 `shrinkResources` はデフォルトで無効です。Play Console には無効と表示されますが、Google Play の最適化スコアはアプリのコードのみを評価するため、リソースの縮小がスコアに与える影響はほとんどありません。有効にする場合は、`capacitor.config.json` で名前を指定した通知アイコンや通知音など、アプリが名前でのみ参照するリソースを、次のような `app/src/main/res/raw/keep.xml` で保持してください。
 

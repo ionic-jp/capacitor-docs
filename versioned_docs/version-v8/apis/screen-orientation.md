@@ -31,9 +31,9 @@ func application(_ application: UIApplication, supportedInterfaceOrientationsFor
 }
 ```
 
-> **Warning**
+> **警告**
 >
-> If your app already has an earlier version of this snippet, update it. Capacitor 8.5 and later adopt the UIScene lifecycle, in which the window is owned by `SceneDelegate`, so `self.window` on the `AppDelegate` is always `nil` and the previous snippet crashes on launch. Read the root view controller from the `window` passed into the method instead:
+> 以前のコード例を適用済みの場合も更新してください。Capacitor 8.5 以降は UIScene ライフサイクルを使用し、ウィンドウは `SceneDelegate` が所有します。`AppDelegate` の `self.window` は常に `nil` なので、以前の例のままでは起動時にクラッシュします。代わりにメソッドに渡された `window` から root view controller を取得してください。
 >
 > ```diff
 > - return UIInterfaceOrientationMask(rawValue: (self.window!.rootViewController as! CAPBridgeViewController).supportedInterfaceOrientations.rawValue)

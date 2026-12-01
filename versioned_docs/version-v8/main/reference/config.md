@@ -806,28 +806,28 @@ export interface PluginsConfig {
      *
      * This option is only supported on Android.
      *
-     * `native` = (recommended) For older Chromium versions (< v140) this embeds the webview with padding and sets the `env(safe-area-inset-*)` variables to `0px`. For newer Chromium versions (>= v140) this makes sure the webview adheres to the `viewport-fit` meta tag. If set to `viewport-fit="cover"` this will make the webview edge-to-edge and the `env(safe-area-inset-*)` variables will contain the correct values. With those values you could set padding for example to make sure the webview is shown correctly.
+     * `native`（推奨）: Chromium 140 未満では WebView にパディングを設け、`env(safe-area-inset-*)` を `0px` に設定します。140 以降では WebView が `viewport-fit` メタタグに従います。`viewport-fit="cover"` の場合は画面の端まで表示され、`env(safe-area-inset-*)` に正しい値が入ります。たとえば、この値をパディングに使って表示を調整できます。
      *
-     * `css` = This is the same as `native`, but it also injects CSS variables (`--safe-area-inset-*`) containing correct safe area inset values into the webview.
+     * `css`: `native` と同様の処理に加え、正しいセーフエリアのインセットを持つ CSS 変数（`--safe-area-inset-*`）を WebView に注入します。
      *
-     * `disable` = (not recommended) Disable safe area insets handling completely.
-     * This shifts the responsibility from Capacitor to your own code to handle the insets.
-     * Be aware that this might result in a visually broken UI if your native app code and the content loaded into the webview do not correctly handle safe area insets.
+     * `disable`（非推奨）: セーフエリアのインセット処理を完全に無効にします。
+     * この場合、アプリのコードでインセットを処理する必要があります。
+     * ネイティブコードと WebView のコンテンツでセーフエリアを正しく処理しないと、表示が崩れる場合があります。
      *
      * @default "css"
      */
     insetsHandling?: 'native' | 'css' | 'disable';
 
     /**
-     * Set an initial value for the to be detected `viewport-fit=` meta tag value.
-     * For most apps that support edge-to-edge this value will eventually be `cover`.
-     * Therefore you might want to set this value to `cover` to help prevent layout jumps and glitches.
-     * If you know the value to be `cover` initially, you can set it here.
-     * The value will always end up correctly, no matter what you set here,
-     * as long as `insetsHandling` is set to `native` or `css`.
-     * It only exists to help prevent layout jumps and glitches.
+     * 検出対象のメタタグ `viewport-fit=` に初期値を設定します。
+     * エッジツーエッジに対応する多くのアプリでは、最終的な値は `cover` です。
+     * 初期値を `cover` にすると、レイアウトのずれやちらつきを抑えられます。
+     * 起動時から `cover` になることが分かっている場合は、ここで指定してください。
+     * ここで指定した値にかかわらず、最終的には検出された正しい値が使われます。
+     * そのためには `insetsHandling` が `native` または `css` である必要があります。
+     * この初期値はレイアウトのずれやちらつきを抑えるためだけに使われます。
      *
-     * This option is only supported on Android.
+     * Android 専用のオプションです。
      *
      * @default undefined
      */

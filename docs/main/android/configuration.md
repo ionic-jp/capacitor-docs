@@ -88,30 +88,30 @@ package="com.getcapacitor.myapp">
 
 一般的には、選択したプラグインがパーミッションの設定を求めてきます。このファイルに追加してください。
 
-## Accessing Devices on the Local Network
+## ローカルネットワーク上のデバイスへのアクセス
 
-Android 17 (API level 37) introduces the `ACCESS_LOCAL_NETWORK` runtime permission. From Capacitor 9 onwards, apps need this permission to connect to devices on the local network (LAN), such as a local server, a printer, or a smart-home device. Connections to the internet are not affected, and nothing changes on devices running Android 16 or lower.
+Android 17（API レベル 37）では、実行時権限 `ACCESS_LOCAL_NETWORK` が導入されました。Capacitor 9 以降では、LAN 内のサーバー、プリンター、スマートホーム機器などに接続するためにこの権限が必要です。インターネット接続や Android 16 以前の端末の動作は変わりません。
 
-Without the permission, connections to local network addresses fail without a clear error. HTTP requests (including `CapacitorHttp`, `fetch` and `XMLHttpRequest`), WebSocket connections and TCP connections time out, and UDP sockets fail with `EPERM`.
+権限がないと、ローカルネットワークのアドレスへの接続は明確なエラーを示さずに失敗します。HTTP リクエスト（`CapacitorHttp`、`fetch`、`XMLHttpRequest` を含む）、WebSocket、TCP 接続はタイムアウトし、UDP ソケットは `EPERM` で失敗します。
 
-To access local network devices:
+ローカルネットワーク上のデバイスにアクセスする手順は次のとおりです。
 
-1. Declare the permission in `AndroidManifest.xml`, inside the `<manifest>` tag:
+1. `AndroidManifest.xml` の `<manifest>` タグ内で権限を宣言します。
 
    ```xml
    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
    ```
 
-   Older Android versions ignore this entry.
+   古いバージョンの Android はこの宣言を無視します。
 
-2. Request the permission at runtime, before your app's first request to a local network address. Capacitor doesn't include a plugin for this. You can use a community plugin that requests it, or [write your own Capacitor plugin](/main/android/custom-code.md) that declares the permission and uses the [permission request flow](/plugins/creating-plugins/android-guide.md#permissions). Android shows the standard permission dialog, which describes the permission as access to "Nearby devices" and doesn't mention the local network.
+2. ローカルアドレスに最初のリクエストを送る前に、実行時に権限を要求します。Capacitor に専用プラグインは同梱されていません。対応するコミュニティプラグインを使うか、[独自のプラグイン](/main/android/custom-code.md)で権限を宣言し、[権限リクエストの手順](/plugins/creating-plugins/android-guide.md#permissions)を実装してください。Android の標準ダイアログでは「付近のデバイス」へのアクセスとして表示され、ローカルネットワークへの言及はありません。
 
-Once granted, the permission applies to the whole app, including requests made from the Web View and from native code. If the user denies the request twice, Android stops showing the dialog and they have to grant the permission in the system settings instead: **Settings** > **Apps** > your app > **Permissions** > **Nearby devices**. The exact menu names can vary by device.
+権限を付与すると、Web View とネイティブコードの両方を含むアプリ全体に適用されます。ユーザーが2回拒否するとダイアログが表示されなくなるため、**設定** > **アプリ** > 対象アプリ > **権限** > **付近のデバイス** で許可する必要があります。メニュー名は端末によって異なる場合があります。
 
 :::note
-Plain HTTP requests to local network addresses also require cleartext traffic to be enabled for your app. See the [Android documentation on opting in to cleartext traffic](https://developer.android.com/privacy-and-security/security-config#CleartextTrafficOptIn).
+ローカルアドレスへの平文 HTTP リクエストには、アプリで平文通信を有効にする設定も必要です。[Android の平文通信の設定](https://developer.android.com/privacy-and-security/security-config#CleartextTrafficOptIn)を参照してください。
 :::
 
 :::note
-The permission is also required when the Web View loads your app from a local network address, for example when using [Live Reload](/main/guides/live-reload.md) or setting `server.url` to a local address. In that case the page can't load at all, so your app can't request the permission itself. See [Live Reload on Android 17](/main/guides/live-reload.md#live-reload-on-android-17) for how to work around this.
+[Live Reload](/main/guides/live-reload.md)やローカルアドレスの `server.url` を使い、Web View が LAN 上からアプリを読み込む場合にも権限が必要です。この場合、ページ自体を読み込めず、アプリから権限を要求できません。回避方法は [Android 17 の Live Reload](/main/guides/live-reload.md#android-17-の-live-reload)を参照してください。
 :::

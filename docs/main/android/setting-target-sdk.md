@@ -12,7 +12,7 @@ targetSdkVersion = 37
 ```
 
 :::note
-Starting with Capacitor 9, AGP 9 infers `targetSdkVersion` from `compileSdkVersion` in your app's `build.gradle` when it isn't set explicitly there, so the two are always equal. `variables.gradle` still defines `targetSdkVersion` for reference and for library modules, but it's no longer read from your app's `defaultConfig`.
+Capacitor 9 以降、アプリの `build.gradle` で `targetSdkVersion` を明示しない場合、AGP 9 は `compileSdkVersion` から値を決定するため、両方が同じ値になります。`variables.gradle` の `targetSdkVersion` は参照用およびライブラリモジュール用に残りますが、アプリの `defaultConfig` からは読み取りません。
 :::
 
 ## Capacitor Androidの要件

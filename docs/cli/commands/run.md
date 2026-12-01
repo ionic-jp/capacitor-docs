@@ -28,6 +28,6 @@ npx cap run [options] <platform>
 - `--target <id>`: Run on a specific target device
 - `--target-name <name>`: Run on a specific target device by its name (ex: "iPhone 17 Pro", "John's iPhone")
 - `--target-name-sdk-version <version>`: Run on a target device by name with a specific sdk version when using --target-name, (ex: "26.0" for iOS 26 or "35" for Android API 35).  Useful for targets that have the same name but have different OS / SDK versions
-- `--url <url>`: Load an external URL in the Web View, useful for live-reload (overrides `server.url` config)
+- `--url <url>`: Web View に外部 URL を読み込みます。Live Reload に便利です（設定の `server.url` を上書きします）。
 - `--forwardPorts <port1:port2>`: Automatically run "adb reverse" for better live-reloading support
 

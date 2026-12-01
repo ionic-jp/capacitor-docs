@@ -1,6 +1,6 @@
 ---
-title: Health Fitness Capacitor Plugin API
-description: Access Android Health Connect and Apple HealthKit data for health and fitness apps.
+title: Health Fitness Capacitor プラグイン API
+description: 健康・フィットネスアプリから Android の Health Connect と Apple の HealthKit のデータにアクセスできます。
 custom_edit_url: https://github.com/ionic-team/capacitor-health-fitness/blob/main/README.md
 editApiUrl: https://github.com/ionic-team/capacitor-health-fitness/blob/main/src/definitions.ts
 sidebar_label: Health Fitness
@@ -8,23 +8,23 @@ sidebar_label: Health Fitness
 
 # @capacitor/health-fitness
 
-Access Android Health Connect and Apple HealthKit data for health and fitness apps. Not available on web.
+健康・フィットネスアプリから Android の Health Connect と Apple の HealthKit のデータにアクセスできます。Web では使用できません。
 
 ## Install
 
-To use npm
+npm を使用する場合
 
 ```bash
 npm install @capacitor/health-fitness
 ```
 
-To use yarn
+yarn を使用する場合
 
 ```bash
 yarn add @capacitor/health-fitness
 ```
 
-Sync native files
+ネイティブファイルを同期します。
 
 ```bash
 npx cap sync
@@ -32,14 +32,14 @@ npx cap sync
 
 ## iOS
 
-Your app's `Info.plist` must declare the following (the plugin cannot set
-these on the host app itself):
+アプリの `Info.plist` に以下の項目を宣言してください。
+プラグインからホストアプリにこれらの項目を設定することはできません。
 
 ```xml
 <key>NSHealthShareUsageDescription</key>
-<string>App needs to share health data</string>
+<string>健康データを共有するために使用します</string>
 <key>NSHealthUpdateUsageDescription</key>
-<string>App needs to use health data</string>
+<string>健康データを使用するために必要です</string>
 <key>UIBackgroundModes</key>
 <array>
   <string>fetch</string>
@@ -51,42 +51,42 @@ these on the host app itself):
 </array>
 ```
 
-- `NSHealthShareUsageDescription` / `NSHealthUpdateUsageDescription`: the
-  messages HealthKit shows the user when requesting read / write access.
-- `UIBackgroundModes` (`fetch`, `processing`) and
-  `BGTaskSchedulerPermittedIdentifiers`: needed for `setBackgroundJob`'s
-  background job feature.
+- `NSHealthShareUsageDescription` / `NSHealthUpdateUsageDescription` は、
+  読み取り・書き込み権限を要求する際に HealthKit がユーザーに表示するメッセージです。
+- `UIBackgroundModes`（`fetch`、`processing`）と
+  `BGTaskSchedulerPermittedIdentifiers` は、`setBackgroundJob` で
+  バックグラウンドジョブを実行するために必要です。
 
-The app target also needs the **HealthKit** capability enabled, with the
-following entitlements set to `true` (both Debug and Release):
+アプリのターゲットで **HealthKit** の capability を有効にし、Debug と Release の両方で
+次の entitlement を `true` に設定してください。
 
-- `com.apple.developer.healthkit`: the base entitlement required for any
-  HealthKit access at all.
-- `com.apple.developer.healthkit.background-delivery`: needed for
-  `setBackgroundJob`'s background job feature.
-- `com.apple.developer.healthkit.recalibrate-estimates`: needed to read/write
-  HealthKit's on-device "estimate" variables, e.g. `WALKING_SPEED` and VO2 max.
+- `com.apple.developer.healthkit` は、HealthKit にアクセスするために
+  必要な基本 entitlement です。
+- `com.apple.developer.healthkit.background-delivery` は、
+  `setBackgroundJob` のバックグラウンドジョブ機能に必要です。
+- `com.apple.developer.healthkit.recalibrate-estimates` は、`WALKING_SPEED` や最大酸素摂取量（VO2 max）など、
+  HealthKit が端末上で推定する値を読み書きするために必要です。
 
-`com.apple.developer.healthkit.access` should be set to an empty array - it
-lists any additional restricted HealthKit types beyond the default set, and
-this plugin doesn't use any.
+`com.apple.developer.healthkit.access` には空の配列を設定します。
+この配列には標準の型以外に使用する制限付き HealthKit 型を列挙しますが、
+このプラグインはそのような型を使用しません。
 
-Read about [Configuring `Info.plist`](https://capacitorjs.com/docs/ios/configuration#configuring-infoplist) in the [iOS Guide](https://capacitorjs.com/docs/ios) for more information on setting iOS permissions in Xcode
+Xcode での iOS の権限設定については、[iOS ガイド](https://capacitorjs.com/docs/ios)の [`Info.plist` の設定](https://capacitorjs.com/docs/ios/configuration#configuring-infoplist)を参照してください。
 
 ## Android
 
-This plugin ships a `capacitor:sync:after` hook
-(`hooks/capacitorCopyHealthFitnessConfigs.js`) that runs on every
-`npx cap sync` and edits your app's generated
-`android/app/src/main/AndroidManifest.xml` to declare the
-Health Connect permissions your app actually needs. Health Connect permissions
-cannot be requested at runtime the way Capacitor's `plugins.<Name>` config
-values are read - they must exist in the manifest at build time - hence the
-sync-time hook instead of `getConfig()`.
+このプラグインには `capacitor:sync:after` フック
+（`hooks/capacitorCopyHealthFitnessConfigs.js`）が含まれています。
+`npx cap sync` を実行するたびに、生成済みの
+`android/app/src/main/AndroidManifest.xml` を更新し、
+アプリに必要な Health Connect 権限を宣言します。Health Connect の権限は、
+Capacitor の `plugins.<Name>` 設定値のように実行時に読み取って要求することはできず、
+ビルド時点でマニフェストに宣言されている必要があります。そのため
+`getConfig()` の代わりに同期時のフックを使用します。
 
-### Declaring permissions
+### 権限の宣言
 
-In your app, create an `android/healthfitness.config.json` file (next to `android/app/`):
+アプリの `android/app/` と同じ階層に、`android/healthfitness.config.json` を作成します。
 
 ```json
 {
@@ -115,20 +115,20 @@ In your app, create an `android/healthfitness.config.json` file (next to `androi
 }
 ```
 
-Each value is one of `Read`, `Write`, or `ReadWrite` - this casing is
-intentional and distinct from `requestHealthPermissions`'s `AccessType`
-(`READ`/`WRITE`/`READWRITE`), since this file is parsed by the sync-time hook
-above, not read by the native plugin at runtime. Both files are optional
-per key - only declare what the app actually uses. If neither
-`healthfitness.config.json` nor any key in it is present, the hook falls back
-to declaring **every** Health Connect permission (matching the plugin's
-previous, non-configurable behavior) so your app still works even if you
-skip configuration, at the cost of declaring more permissions than it needs.
+各値には `Read`、`Write`、`ReadWrite` のいずれかを指定します。大文字・小文字の区別は
+`requestHealthPermissions` の `AccessType` の値
+（`READ`、`WRITE`、`READWRITE`）と異なります。このファイルを読み取るのは
+実行時のネイティブプラグインではなく、同期時のフックです。
+各キーは省略できます。アプリで実際に使用する権限だけを宣言してください。
+`healthfitness.config.json` が存在しないか、中にキーが1つもない場合、
+フックは **すべての** Health Connect 権限を宣言します。
+これは権限を個別設定できなかった旧版と同じ動作です。設定を省略してもアプリは動作しますが、
+アプリで使わない権限まで宣言されます。
 
-### Background jobs and read-history permissions
+### バックグラウンドジョブと履歴の読み取り権限
 
-Two more permission groups are on by default and can be opted out of via
-top-level flags in `android/healthfitness.config.json`:
+さらに2つの権限グループがデフォルトで有効です。
+`android/healthfitness.config.json` のトップレベルに以下のフラグを設定すると無効にできます。
 
 ```json
 {
@@ -137,38 +137,38 @@ top-level flags in `android/healthfitness.config.json`:
 }
 ```
 
-- `disableBackgroundJobs: true` skips `READ_HEALTH_DATA_IN_BACKGROUND`,
-  `POST_NOTIFICATIONS`, `ACTIVITY_RECOGNITION` (both the platform and Google
-  Play Services variants), `FOREGROUND_SERVICE`,
-  `FOREGROUND_SERVICE_HEALTH`, `HIGH_SAMPLING_RATE_SENSORS`, and
-  `SCHEDULE_EXACT_ALARM` - i.e. everything `setBackgroundJob` needs.
-- `disableReadHealthDataHistory: true` skips `READ_HEALTH_DATA_HISTORY` (lets
-  the app read data older than 30 days before the first Health Connect grant).
+- `disableBackgroundJobs: true` を設定すると、`READ_HEALTH_DATA_IN_BACKGROUND`、
+  `POST_NOTIFICATIONS`、`ACTIVITY_RECOGNITION`（プラットフォーム版と Google
+  Play Services 版の両方）、`FOREGROUND_SERVICE`、
+  `FOREGROUND_SERVICE_HEALTH`、`HIGH_SAMPLING_RATE_SENSORS`、
+  `SCHEDULE_EXACT_ALARM`、つまり `setBackgroundJob` に必要なすべての権限を省略します。
+- `disableReadHealthDataHistory: true` を設定すると、`READ_HEALTH_DATA_HISTORY` を省略します。
+  この権限があると、Health Connect の初回権限付与日から30日より前のデータを読み取れます。
 
-### Background notification content
+### バックグラウンド通知の内容
 
-`setBackgroundJob`'s foreground notification title/description are read from
-your app's `res/values/strings.xml` (`background_notification_title`
-/ `background_notification_description`) - and read unconditionally at plugin
-load time (app startup), not just when a background job is actually set, so
-a missing value crashes the app immediately rather than only when the feature
-is used. The hook creates both with sensible defaults if missing, overridable
-via `android/healthfitness.config.json`:
+`setBackgroundJob` のフォアグラウンド通知のタイトルと説明は、
+アプリの `res/values/strings.xml` の `background_notification_title` と
+`background_notification_description` から読み取ります。読み取りはジョブを設定したときだけでなく、
+プラグインの読み込み時（アプリ起動時）に毎回行われます。
+このため、値が欠けていると機能を使用する前にアプリが起動時にクラッシュします。
+値がなければ、フックが両方にデフォルト値を設定します。次のように
+`android/healthfitness.config.json` で上書きできます。
 
 ```json
 {
   "backgroundNotificationTitle": "Health & Fitness",
-  "backgroundNotificationDescription": "Monitoring your health and fitness data in the background."
+  "backgroundNotificationDescription": "健康・フィットネスデータをバックグラウンドで監視しています。"
 }
 ```
 
 ### Privacy policy URL
 
-Health Connect requires a privacy policy URL for apps requesting these
-permissions - `requestHealthPermissions()` rejects without one, and Health
-Connect opens the URL directly in a browser from its own permissions screen,
-so it must be a real, publicly-reachable `https://` link, not a bundled local
-file. The simplest way to set it is directly in
+これらの権限を要求するアプリには、Health Connect のプライバシーポリシー URL が必要です。
+設定していないと `requestHealthPermissions()` は失敗します。
+Health Connect は自身の権限画面から URL をブラウザーで直接開くため、
+外部からアクセスできる実在の `https://` URL を指定してください。同梱のローカルファイルは使用できません。
+最も簡単な設定方法は、次のファイルに直接指定することです。
 `android/healthfitness.config.json`:
 
 ```json
@@ -177,45 +177,45 @@ file. The simplest way to set it is directly in
 }
 ```
 
-If `privacyPolicyUrl` isn't set, the hook falls back to deriving one from
-`capacitor.config.json`'s `server.url` + a fixed `HealthConnect_PrivacyPolicy.txt`
-filename - only useful for apps that already serve their web content from a
-remote server and host that file there (`HealthConnect_PrivacyPolicy.txt` in
-your app's `webDir`, copied to `android/app/src/main/assets/public/` by
-`cap sync`). Most Capacitor
-apps bundle their web assets locally and have no `server.url`, so this
-fallback will never resolve for them - use `privacyPolicyUrl` directly
-instead.
+`privacyPolicyUrl` を設定しない場合、フックは
+`capacitor.config.json` の `server.url` と固定のファイル名 `HealthConnect_PrivacyPolicy.txt` から
+URL を組み立てます。この方式を使えるのは、リモートサーバーから Web コンテンツを配信し、
+そこに同ファイルを配置している場合だけです。アプリの `webDir` 内の `HealthConnect_PrivacyPolicy.txt` は、
+`cap sync` によって `android/app/src/main/assets/public/` に
+コピーされます。多くの Capacitor アプリでは
+Web アセットをローカルに同梱し、`server.url` を設定していません。
+その場合、この方法で有効な URL は得られないため、
+`privacyPolicyUrl` を直接指定してください。
 
-Either way, if `strings.xml` already has a non-empty `privacy_policy_url`
-(e.g. set by a separate build step), the hook leaves it untouched.
+いずれの方法でも、`strings.xml` に空でない `privacy_policy_url` がすでに存在する場合
+（別のビルド工程で設定する場合など）、フックはその値を保持します。
 
 ## Examples
 
-Every method below is exercised by the plugin's own
-[`example-app`](https://github.com/ionic-team/capacitor-health-fitness/tree/main/example-app) -
-the snippets here are taken directly from it. Note that every options object
-is a plain object whose values are themselves JSON-encoded strings, not typed
-fields.
+以下のすべてのメソッドは、プラグイン付属の
+[`example-app`](https://github.com/ionic-team/capacitor-health-fitness/tree/main/example-app)
+で使用しています。以下の例は、このアプリから抜粋したものです。各オプションオブジェクトは
+プレーンオブジェクトであり、各フィールドの値には型付きのデータを直接渡さず、
+JSON にエンコードした文字列を渡します。
 
-### Requesting permissions
+### 権限のリクエスト
 
-Call this before any other method. `allVariables`/`fitnessVariables`/
-`healthVariables`/`profileVariables`/`workoutVariables` each take a
-JSON-encoded `{ IsActive, AccessType }` descriptor (`AccessType` is `READ`,
-`WRITE`, or `READWRITE`) targeting a themed subset of variables:
+ほかのメソッドを使用する前に呼び出します。`allVariables`、`fitnessVariables`、
+`healthVariables`、`profileVariables`、`workoutVariables` には、それぞれ
+JSON にエンコードした `{ IsActive, AccessType }`（`AccessType` は `READ`、
+`WRITE`、`READWRITE`）を渡し、用途ごとに変数を指定します。
 
-- **Fitness:** `STEPS`, `CALORIES_BURNED`, `DISTANCE`, `WALKING_SPEED`
-- **Health:** `HEART_RATE`, `SLEEP`, `BLOOD_PRESSURE`, `BLOOD_GLUCOSE`,
+- **フィットネス:** `STEPS`、`CALORIES_BURNED`、`DISTANCE`、`WALKING_SPEED`
+- **健康:** `HEART_RATE`、`SLEEP`、`BLOOD_PRESSURE`、`BLOOD_GLUCOSE`、
   `OXYGEN_SATURATION`, `BODY_TEMPERATURE`
-- **Profile:** `WEIGHT`, `HEIGHT`, `BODY_FAT_PERCENTAGE`,
+- **プロフィール:** `WEIGHT`、`HEIGHT`、`BODY_FAT_PERCENTAGE`、
   `BASAL_METABOLIC_RATE`
-- **Workout** (iOS only): HealthKit's workout type, needed for `getWorkoutData()`
+- **ワークアウト**（iOS のみ）: HealthKit のワークアウト型。`getWorkoutData()` に必要です。
 
-Setting `allVariables`'s `IsActive` to `true` requests every variable at
-once (this already includes workout on iOS). Use `workoutVariables` on its
-own to request just workout access without everything else, or
-`customPermissions` to request individual variables directly, e.g.
+`allVariables` の `IsActive` を `true` にすると、すべての変数の権限をまとめて要求します。
+iOS ではワークアウトも含みます。ワークアウトへのアクセスだけを要求するには
+`workoutVariables` を単独で使用します。変数を個別に指定するには
+`customPermissions` を使用します。例:
 `[{"Variable":"STEPS","AccessType":"READ"}]`.
 
 ```typescript
@@ -227,23 +227,23 @@ await HealthFitness.requestHealthPermissions({
   fitnessVariables: JSON.stringify({ IsActive: false, AccessType: 'READWRITE' }),
   healthVariables: JSON.stringify({ IsActive: false, AccessType: 'READWRITE' }),
   profileVariables: JSON.stringify({ IsActive: false, AccessType: 'READWRITE' }),
-  workoutVariables: JSON.stringify({ IsActive: false, AccessType: 'READWRITE' }), // allVariables already covers this
+  workoutVariables: JSON.stringify({ IsActive: false, AccessType: 'READWRITE' }), // allVariables の対象に含まれます
 });
 ```
 
-### Querying data
+### データの取得
 
-`getData()` runs an "advanced query": it reads one variable (e.g. `STEPS`)
-over a date range, bucketed into a time unit (e.g. one bucket per day), and
-aggregated within each bucket by an operation (e.g. `SUM`). This example
-reads the last 7 days of daily step totals:
+`getData()` は詳細クエリを実行します。指定した期間内の1つの変数（例: `STEPS`）を読み取り、
+時間単位（例: 1日ごと）にまとめ、
+各区間の値を指定した演算（例: `SUM`）で集計します。
+次の例では、直近7日間の歩数の合計を日別に取得します。
 
 ```typescript
 import { HealthFitness } from '@capacitor/health-fitness';
 
-// No milliseconds in the date strings - the native date parser only accepts
-// "yyyy-MM-dd'T'HH:mm:ssZ", so toISOString()'s fractional-seconds suffix
-// must be trimmed off.
+// 日付文字列にミリ秒を含めないでください。ネイティブの日付パーサーが受け付けるのは
+// "yyyy-MM-dd'T'HH:mm:ssZ" 形式のみなので、toISOString() の結果から
+// 秒の小数部分を削除します。
 const isoDate = (d: Date) => d.toISOString().split('.')[0] + 'Z';
 const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
 const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
@@ -261,15 +261,15 @@ const { results } = await HealthFitness.getData({
   }),
 });
 
-// results is itself a JSON-encoded string
+// results 自体も JSON にエンコードされた文字列です。
 console.log(JSON.parse(results ?? '[]'));
 ```
 
-### Writing data
+### データの書き込み
 
-Android only accepts "profile" variables here (`WEIGHT`, `HEIGHT`,
-`BODY_FAT_PERCENTAGE`, `BASAL_METABOLIC_RATE`); iOS accepts most variables
-except category-based ones like `SLEEP`.
+Android で書き込めるのはプロフィール変数（`WEIGHT`、`HEIGHT`、
+`BODY_FAT_PERCENTAGE`、`BASAL_METABOLIC_RATE`）だけです。iOS では、
+`SLEEP` などのカテゴリ型を除くほとんどの変数に書き込めます。
 
 ```typescript
 import { HealthFitness } from '@capacitor/health-fitness';
@@ -277,7 +277,7 @@ import { HealthFitness } from '@capacitor/health-fitness';
 await HealthFitness.writeData({ variable: 'WEIGHT', value: 75 });
 ```
 
-### Getting the last recorded value
+### 最後に記録した値の取得
 
 ```typescript
 import { HealthFitness } from '@capacitor/health-fitness';
@@ -285,7 +285,7 @@ import { HealthFitness } from '@capacitor/health-fitness';
 const { results } = await HealthFitness.getLastRecord({ variable: 'STEPS' });
 ```
 
-### Querying workout data (iOS only)
+### ワークアウトデータの取得（iOS のみ）
 
 ```typescript
 import { HealthFitness } from '@capacitor/health-fitness';
@@ -303,11 +303,11 @@ const { results } = await HealthFitness.getWorkoutData({
 
 ### Background jobs
 
-A background job watches a single variable and fires a local notification
-when a condition is met - for example, notify the user once their daily
-step count goes above 100. `JobFrequency`/`TimeUnit` control how often the
-condition is checked; `NotificationFrequency` controls how often the
-notification itself is allowed to re-fire once the condition is met.
+バックグラウンドジョブは1つの変数を監視し、
+条件を満たすとローカル通知を送信します。たとえば、1日の歩数が
+100歩を超えた時点でユーザーに通知できます。`JobFrequency` と `TimeUnit` は
+条件を確認する間隔を指定します。`NotificationFrequency` は、
+条件を満たした後に通知を再送できる間隔を指定します。
 
 ```typescript
 import { HealthFitness } from '@capacitor/health-fitness';
@@ -322,13 +322,13 @@ await HealthFitness.setBackgroundJob({
     JobFrequency: 'DAY',
     Condition: 'HIGHER',
     Value: 100,
-    NotificationHeader: 'Goal reached!',
-    NotificationBody: "You've taken over 100 steps today.",
+    NotificationHeader: '目標を達成しました！',
+    NotificationBody: "今日の歩数が100歩を超えました。",
   }),
 });
 ```
 
-List all existing background jobs:
+既存のバックグラウンドジョブをすべて取得します。
 
 ```typescript
 const { jobs } = await HealthFitness.listBackgroundJobs();
@@ -336,7 +336,7 @@ const parsedJobs = JSON.parse(jobs);
 console.log(parsedJobs);
 ```
 
-Update or delete a job using its `id`:
+ジョブの `id` を指定して更新または削除します。
 
 ```typescript
 const jobId = parsedJobs[0].id;
@@ -348,8 +348,8 @@ await HealthFitness.updateBackgroundJob({
     NotificationFrequencyGrouping: 1,
     Condition: 'HIGHER',
     Value: 100,
-    NotificationHeader: 'Goal reached!',
-    NotificationBody: "You've taken over 100 steps today.",
+    NotificationHeader: '目標を達成しました！',
+    NotificationBody: "今日の歩数が100歩を超えました。",
     IsActive: 'true',
   }),
 });
@@ -357,7 +357,7 @@ await HealthFitness.updateBackgroundJob({
 await HealthFitness.deleteBackgroundJob({ id: jobId });
 ```
 
-### Disconnecting / opening Health Connect (Android only)
+### Health Connect との接続解除と起動（Android のみ）
 
 ```typescript
 import { HealthFitness } from '@capacitor/health-fitness';
@@ -394,7 +394,7 @@ await HealthFitness.openHealthConnect();
 requestHealthPermissions(options: RequestHealthPermissionsOptions) => Promise<void>
 ```
 
-Requests the given HealthKit / Health Connect permissions.
+指定された HealthKit / Health Connect の権限を要求します。
 
 | Param         | Type                                                                                        |
 | ------------- | ------------------------------------------------------------------------------------------- |
@@ -411,7 +411,7 @@ Requests the given HealthKit / Health Connect permissions.
 getData(options: AdvancedQueryOptions) => Promise<AdvancedQueryResult>
 ```
 
-Performs an advanced query for a health/fitness variable over a date range.
+指定期間の健康・フィットネス変数について詳細クエリを実行します。
 
 | Param         | Type                                                                  |
 | ------------- | --------------------------------------------------------------------- |
@@ -430,11 +430,11 @@ Performs an advanced query for a health/fitness variable over a date range.
 getWorkoutData(options: WorkoutAdvancedQueryOptions) => Promise<WorkoutAdvancedQueryResult>
 ```
 
-Performs an advanced query for workout data over a date range.
+指定期間のワークアウトデータについて詳細クエリを実行します。
 
-iOS only - the underlying native Android library has no workout-specific
-query. Not implemented on Android, so calling it there rejects with
-Capacitor's standard `UNIMPLEMENTED` error.
+iOS 専用です。Android のネイティブライブラリにはワークアウト専用の
+クエリがなく、このメソッドは実装されていません。Android で呼び出すと
+Capacitor 標準の `UNIMPLEMENTED` エラーが返ります。
 
 | Param         | Type                                                                                |
 | ------------- | ----------------------------------------------------------------------------------- |
@@ -453,7 +453,7 @@ Capacitor's standard `UNIMPLEMENTED` error.
 writeData(options: WriteDataOptions) => Promise<void>
 ```
 
-Writes a value to a health/fitness variable.
+健康・フィットネス変数に値を書き込みます。
 
 | Param         | Type                                                          |
 | ------------- | ------------------------------------------------------------- |
@@ -470,7 +470,7 @@ Writes a value to a health/fitness variable.
 getLastRecord(options: GetLastRecordOptions) => Promise<AdvancedQueryResult>
 ```
 
-Retrieves the last recorded value for a variable.
+指定した変数の直近の記録値を取得します。
 
 | Param         | Type                                                                  |
 | ------------- | --------------------------------------------------------------------- |
@@ -489,7 +489,7 @@ Retrieves the last recorded value for a variable.
 setBackgroundJob(options: SetBackgroundJobOptions) => Promise<void>
 ```
 
-Creates a background job that monitors a variable and notifies on a condition.
+変数を監視し、条件を満たすと通知するバックグラウンドジョブを作成します。
 
 | Param         | Type                                                                        |
 | ------------- | --------------------------------------------------------------------------- |
@@ -506,7 +506,7 @@ Creates a background job that monitors a variable and notifies on a condition.
 deleteBackgroundJob(options: DeleteBackgroundJobOptions) => Promise<void>
 ```
 
-Deletes a background job by id.
+ID を指定してバックグラウンドジョブを削除します。
 
 | Param         | Type                                                                              |
 | ------------- | --------------------------------------------------------------------------------- |
@@ -523,7 +523,7 @@ Deletes a background job by id.
 listBackgroundJobs() => Promise<ListBackgroundJobsResult>
 ```
 
-Lists all existing background jobs.
+既存のバックグラウンドジョブをすべて取得します。
 
 **Returns:** <code>Promise&lt;<a href="#listbackgroundjobsresult">ListBackgroundJobsResult</a>&gt;</code>
 
@@ -538,7 +538,7 @@ Lists all existing background jobs.
 updateBackgroundJob(options: UpdateBackgroundJobOptions) => Promise<void>
 ```
 
-Updates an existing background job's parameters.
+既存のバックグラウンドジョブのパラメーターを更新します。
 
 | Param         | Type                                                                              |
 | ------------- | --------------------------------------------------------------------------------- |
@@ -555,9 +555,9 @@ Updates an existing background job's parameters.
 disconnectFromHealthConnect() => Promise<void>
 ```
 
-Revokes all Health Connect permissions previously granted to the app.
+アプリに付与された Health Connect 権限をすべて取り消します。
 
-Android only - HealthKit has no equivalent API for an app to revoke its own access.
+Android 専用です。HealthKit にはアプリが自分のアクセス権限を取り消す API がありません。
 
 **Since:** 1.0.0
 
@@ -570,9 +570,9 @@ Android only - HealthKit has no equivalent API for an app to revoke its own acce
 openHealthConnect() => Promise<void>
 ```
 
-Opens the Health Connect app. Rejects if Health Connect is not installed.
+Health Connect アプリを開きます。インストールされていない場合は失敗します。
 
-Android only - HealthKit has no equivalent standalone app to open.
+Android 専用です。HealthKit には、Health Connect のように単独で開けるアプリはありません。
 
 **Since:** 1.0.0
 
@@ -586,84 +586,84 @@ Android only - HealthKit has no equivalent standalone app to open.
 
 | Prop                    | Type                | Description                                                                                                                                                                                                                                                                                                                          |
 | ----------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`customPermissions`** | <code>string</code> | JSON-encoded string: an array of individual variable permission descriptors, e.g. `[{"Variable":"STEPS","AccessType":"READ"}]`. Use this to request permission for specific variables not covered by (or instead of) the broader groups below. `AccessType` is `READ`, `WRITE`, or `READWRITE`.                                      |
-| **`allVariables`**      | <code>string</code> | JSON-encoded string: `{"IsActive": boolean, "AccessType": "READ" \| "WRITE" \| "READWRITE"}`. When `IsActive` is `true`, requests the given access to every health/fitness variable the plugin supports.                                                                                                                             |
-| **`fitnessVariables`**  | <code>string</code> | JSON-encoded string: `{"IsActive": boolean, "AccessType": "READ" \| "WRITE" \| "READWRITE"}`. Covers the "fitness" variable group: `STEPS`, `CALORIES_BURNED`, `DISTANCE`, `WALKING_SPEED`.                                                                                                                                          |
-| **`healthVariables`**   | <code>string</code> | JSON-encoded string: `{"IsActive": boolean, "AccessType": "READ" \| "WRITE" \| "READWRITE"}`. Covers the "health" variable group: `HEART_RATE`, `SLEEP`, `BLOOD_PRESSURE`, `BLOOD_GLUCOSE`, `OXYGEN_SATURATION`, `BODY_TEMPERATURE` (iOS also includes dietary water and dietary energy consumed, which have no Android equivalent). |
-| **`profileVariables`**  | <code>string</code> | JSON-encoded string: `{"IsActive": boolean, "AccessType": "READ" \| "WRITE" \| "READWRITE"}`. Covers the "profile" variable group: `WEIGHT`, `HEIGHT`, `BODY_FAT_PERCENTAGE`, `BASAL_METABOLIC_RATE`.                                                                                                                                |
-| **`workoutVariables`**  | <code>string</code> | JSON-encoded string: `{"IsActive": boolean, "AccessType": "READ" \| "WRITE" \| "READWRITE"}`. Requests permission for HealthKit's workout type, needed for `getWorkoutData()`. iOS only - not supported on Android (`getWorkoutData()` is iOS only; this field is never read there).                                                 |
+| **`customPermissions`** | <code>string</code> | 変数ごとの権限指定を配列にし、JSON にエンコードした文字列（例: `[{"Variable":"STEPS","AccessType":"READ"}]`）。下記のグループに含まれない変数の権限を要求する場合や、グループの代わりに個別指定する場合に使用します。`AccessType` は `READ`、`WRITE`、`READWRITE` のいずれかです。                                      |
+| **`allVariables`**      | <code>string</code> | JSON エンコードした文字列: `{"IsActive": boolean, "AccessType": "READ" \| "WRITE" \| "READWRITE"}`。`IsActive` が `true` の場合、対応するすべての健康・フィットネス変数に指定のアクセス権限を要求します。                                                                                                                             |
+| **`fitnessVariables`**  | <code>string</code> | JSON エンコードした文字列: `{"IsActive": boolean, "AccessType": "READ" \| "WRITE" \| "READWRITE"}`。フィットネス変数グループ（`STEPS`、`CALORIES_BURNED`、`DISTANCE`、`WALKING_SPEED`）が対象です。                                                                                                                                          |
+| **`healthVariables`**   | <code>string</code> | JSON エンコードした文字列: `{"IsActive": boolean, "AccessType": "READ" \| "WRITE" \| "READWRITE"}`。健康変数グループ（`HEART_RATE`、`SLEEP`、`BLOOD_PRESSURE`、`BLOOD_GLUCOSE`、`OXYGEN_SATURATION`、`BODY_TEMPERATURE`）が対象です。iOS では、Android に相当する変数がない食事由来の水分摂取量と摂取エネルギーも含みます。 |
+| **`profileVariables`**  | <code>string</code> | JSON エンコードした文字列: `{"IsActive": boolean, "AccessType": "READ" \| "WRITE" \| "READWRITE"}`。プロフィール変数グループ（`WEIGHT`、`HEIGHT`、`BODY_FAT_PERCENTAGE`、`BASAL_METABOLIC_RATE`）が対象です。                                                                                                                                |
+| **`workoutVariables`**  | <code>string</code> | JSON エンコードした文字列: `{"IsActive": boolean, "AccessType": "READ" \| "WRITE" \| "READWRITE"}`。`getWorkoutData()` に必要な HealthKit のワークアウト型へのアクセスを要求します。iOS 専用です。Android では `getWorkoutData()` をサポートせず、このフィールドは読み取られません。                                                 |
 
 
 #### AdvancedQueryResult
 
 | Prop                   | Type                                            | Description                                                                                                                                                                                                                                    |
 | ---------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`results`**          | <code>string</code>                             | JSON-encoded string containing the raw result blocks.                                                                                                                                                                                          |
-| **`resultDataPoints`** | <code>string</code>                             | JSON-encoded string containing chart-ready accelerator data points.                                                                                                                                                                            |
-| **`warning`**          | <code>{ code: string; message: string; }</code> | Present only on Android, and only when `getData()`'s `TimeUnit` parameter is `MILLISECONDS` or `SECONDS` - both are deprecated on Health Connect, so the query silently runs with `TimeUnit: 'MINUTE'` instead. `code` is `OS-PLUG-HLFT-0405`. |
+| **`results`**          | <code>string</code>                             | 生の結果ブロックを含む JSON 文字列。                                                                                                                                                                                          |
+| **`resultDataPoints`** | <code>string</code>                             | グラフに使用できるアクセラレーターデータ点を含む JSON 文字列。                                                                                                                                                                            |
+| **`warning`**          | <code>{ code: string; message: string; }</code> | Android で `getData()` の `TimeUnit` が `MILLISECONDS` または `SECONDS` のときのみ含まれます。Health Connect ではいずれも非推奨のため、クエリは自動的に `TimeUnit: 'MINUTE'` で実行されます。`code` は `OS-PLUG-HLFT-0405` です。 |
 
 
 #### AdvancedQueryOptions
 
 | Prop             | Type                | Description                                                                                                                                                                                                                                  |
 | ---------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`parameters`** | <code>string</code> | JSON-encoded string containing the full query parameters object (variable, startDate, endDate, timeUnit, operationType, timeUnitLength, advancedQueryReturnType, advancedQueryResultType) - a single serialized blob, not individual fields. |
+| **`parameters`** | <code>string</code> | クエリの全パラメーター（variable、startDate、endDate、timeUnit、operationType、timeUnitLength、advancedQueryReturnType、advancedQueryResultType）を1つのオブジェクトとしてシリアライズした JSON 文字列です。 |
 
 
 #### WorkoutAdvancedQueryResult
 
 | Prop          | Type                | Description                                           |
 | ------------- | ------------------- | ----------------------------------------------------- |
-| **`results`** | <code>string</code> | JSON-encoded string containing the raw result blocks. |
+| **`results`** | <code>string</code> | 生の結果ブロックを含む JSON 文字列。 |
 
 
 #### WorkoutAdvancedQueryOptions
 
 | Prop             | Type                | Description                                                                                                                                    |
 | ---------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`parameters`** | <code>string</code> | JSON-encoded string containing the full workout query parameters object (workoutTypeVariables, startDate, endDate) - a single serialized blob. |
+| **`parameters`** | <code>string</code> | ワークアウトクエリの全パラメーター（workoutTypeVariables、startDate、endDate）を1つのオブジェクトとしてシリアライズした JSON 文字列です。 |
 
 
 #### WriteDataOptions
 
 | Prop           | Type                | Description                                                                                                                                                                                                                                                                                                                                                                                                      |
 | -------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`variable`** | <code>string</code> | The health/fitness variable to write to. Android only accepts "profile" variables - `WEIGHT`, `HEIGHT`, `BODY_FAT_PERCENTAGE`, `BASAL_METABOLIC_RATE` - any other variable rejects with a "not a profile variable" error. iOS accepts most variables (anything HealthKit represents as a quantity, which includes the profile variables plus most fitness/health ones), except category-based ones like `SLEEP`. |
-| **`value`**    | <code>number</code> | The value to write, in the variable's native unit (e.g. kg for `WEIGHT`).                                                                                                                                                                                                                                                                                                                                        |
+| **`variable`** | <code>string</code> | 書き込み先の健康・フィットネス変数。Android はプロフィール変数（`WEIGHT`、`HEIGHT`、`BODY_FAT_PERCENTAGE`、`BASAL_METABOLIC_RATE`）のみ対応し、それ以外は「not a profile variable」エラーになります。iOS はプロフィール変数や大半の健康・フィットネス変数など、HealthKit が数量として扱う変数に対応します。`SLEEP` などのカテゴリ型は対象外です。 |
+| **`value`**    | <code>number</code> | 変数固有の単位で指定する書き込み値（例: `WEIGHT` は kg）。                                                                                                                                                                                                                                                                                                                                        |
 
 
 #### GetLastRecordOptions
 
 | Prop           | Type                | Description                                        |
 | -------------- | ------------------- | -------------------------------------------------- |
-| **`variable`** | <code>string</code> | The health/fitness variable to read, e.g. `STEPS`. |
+| **`variable`** | <code>string</code> | 読み取る健康・フィットネス変数（例: `STEPS`）。 |
 
 
 #### SetBackgroundJobOptions
 
 | Prop             | Type                | Description                                                                                                                                                                                                                                                             |
 | ---------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`parameters`** | <code>string</code> | JSON-encoded string containing the full background job parameters object (variable, timeUnit, timeUnitGrouping, notificationFrequency, notificationFrequencyGrouping, jobFrequency, condition, value, notificationHeader, notificationBody) - a single serialized blob. |
+| **`parameters`** | <code>string</code> | バックグラウンドジョブの全パラメーター（variable、timeUnit、timeUnitGrouping、notificationFrequency、notificationFrequencyGrouping、jobFrequency、condition、value、notificationHeader、notificationBody）を1つのオブジェクトとしてシリアライズした JSON 文字列です。 |
 
 
 #### DeleteBackgroundJobOptions
 
 | Prop     | Type                | Description                                           |
 | -------- | ------------------- | ----------------------------------------------------- |
-| **`id`** | <code>string</code> | The background job's id, from `listBackgroundJobs()`. |
+| **`id`** | <code>string</code> | `listBackgroundJobs()` で取得したバックグラウンドジョブの ID。 |
 
 
 #### ListBackgroundJobsResult
 
 | Prop       | Type                | Description                                                 |
 | ---------- | ------------------- | ----------------------------------------------------------- |
-| **`jobs`** | <code>string</code> | JSON-encoded string containing the list of background jobs. |
+| **`jobs`** | <code>string</code> | バックグラウンドジョブの一覧を含む JSON 文字列。 |
 
 
 #### UpdateBackgroundJobOptions
 
 | Prop             | Type                | Description                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | ---------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`parameters`** | <code>string</code> | JSON-encoded string containing the full update parameters object (id, notificationFrequency, notificationFrequencyGrouping, condition, value, notificationHeader, notificationBody, isActive) - a single serialized blob. `isActive` is the string `"true"`/`"false"` here, unlike the boolean `IsActive` used in `requestHealthPermissions`'s descriptors - matches the existing Cordova plugin's convention for this method. |
+| **`parameters`** | <code>string</code> | 更新パラメーター（id、notificationFrequency、notificationFrequencyGrouping、condition、value、notificationHeader、notificationBody、isActive）をまとめてシリアライズした JSON 文字列です。既存の Cordova プラグインの仕様に合わせ、ここでの `isActive` は文字列 `"true"` / `"false"` です。`requestHealthPermissions` の権限指定で使用する `IsActive` は真偽値です。 |
 
 </docgen-api>

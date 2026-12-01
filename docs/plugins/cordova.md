@@ -55,9 +55,9 @@ Capacitor は Cordova のインストール変数、自動設定、フックを�
 
 [iOS](/main/ios/configuration.md) と [Android](/main/android/configuration.md) の設定ガイドで、それぞれのプラットフォームの設定方法について参照してください。
 
-### R8 rules
+### R8 のルール
 
-Capacitor already keeps Cordova plugin classes from R8. If a plugin needs more rules, for example for a class it loads by name, its Gradle file (the `<framework custom="true" type="gradleReference" />` in `plugin.xml`) has to write them, since Cordova apps only get that file. Write them outside the build folder, so `clean` doesn't delete them before R8 runs:
+Capacitor は Cordova プラグインのクラスを R8 の最適化から保護します。名前で読み込むクラスなどに追加ルールが必要な場合、Cordova アプリに渡るのはプラグインの Gradle ファイル（`plugin.xml` の `<framework custom="true" type="gradleReference" />`）だけなので、そのファイルからルールを書き出してください。R8 の実行前に `clean` で削除されないよう、ビルドフォルダーの外に書き出します。
 
 ```groovy
 def rules = new File(rootDir, '.gradle/my-plugin-rules.pro')
@@ -66,7 +66,7 @@ rules.text = '-keep class com.example.LoadedByName { <init>(); }\n'
 android.buildTypes.release.proguardFile(rules)
 ```
 
-This works in both Capacitor and Cordova apps.
+この方法は Capacitor と Cordova の両方のアプリで機能します。
 
 ### 既知の非互換プラグイン
 
