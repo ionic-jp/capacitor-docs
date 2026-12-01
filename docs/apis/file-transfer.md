@@ -1,6 +1,6 @@
 ---
 title: File Transfer Capacitor Plugin API
-description: The FileTransfer API provides mechanisms for downloading and uploading files.
+description: FileTransfer API を使うと、ファイルをダウンロードまたはアップロードできます。
 custom_edit_url: https://github.com/ionic-team/capacitor-file-transfer/blob/next/packages/capacitor-plugin/README.md
 editApiUrl: https://github.com/ionic-team/capacitor-file-transfer/blob/next/packages/capacitor-plugin/src/definitions.ts
 sidebar_label: File Transfer
@@ -8,7 +8,7 @@ sidebar_label: File Transfer
 
 # @capacitor/file-transfer
 
-The FileTransfer API provides mechanisms for downloading and uploading files.
+FileTransfer API を使うと、ファイルをダウンロードまたはアップロードできます。
 
 ## Install
 
@@ -105,9 +105,9 @@ try {
 
 </docgen-index>
 
-Note: Some of the input options come from `HttpOptions` in `@capacitor/core`, but the plugin does not use all parameters from `HttpOptions`. The ones that are used are documented below.
+一部のオプションは `@capacitor/core` の `HttpOptions` に由来します。このプラグインが使用するパラメーターは以下のとおりです。
 
-For list of existing error codes, see [Errors](#errors).
+エラーコードの一覧は [Errors](#errors) を参照してください。
 
 <docgen-api>
 <!--Update the source file JSDoc comments and rerun docgen to update the docs below-->
@@ -118,10 +118,10 @@ For list of existing error codes, see [Errors](#errors).
 downloadFile(options: DownloadFileOptions) => Promise<DownloadFileResult>
 ```
 
-Perform an HTTP request to a server and download the file to the specified destination.
+サーバーに HTTP リクエストを送り、指定した場所にファイルをダウンロードします。
 
-If the server returns an HTTP error (e.g. 404, 500, etc.), the promise will be rejected.
-To get information about the HTTP error response when running on Android and iOS (not applicable to web), use the <a href="#filetransfererror">`FileTransferError`</a> interface available at `error.data` attribute.
+サーバーが HTTP エラー（404 や 500 など）を返すと、Promise は reject されます。
+Android と iOS では、`error.data` の <a href="#filetransfererror">`FileTransferError`</a> インターフェースから HTTP エラーレスポンスの詳細を取得できます。Web では利用できません。
 
 | Param         | Type                                                                |
 | ------------- | ------------------------------------------------------------------- |
@@ -140,10 +140,10 @@ To get information about the HTTP error response when running on Android and iOS
 uploadFile(options: UploadFileOptions) => Promise<UploadFileResult>
 ```
 
-Perform an HTTP request to upload a file to a server.
+HTTP リクエストでファイルをサーバーにアップロードします。
 
-If the server returns an HTTP error (e.g. 404, 500, etc.), the promise will be rejected.
-To get information about the HTTP error response when running Android and iOS (not applicable to web), use the <a href="#filetransfererror">`FileTransferError`</a> interface available at `error.data` attribute.
+サーバーが HTTP エラー（404 や 500 など）を返すと、Promise は reject されます。
+Android と iOS では、`error.data` の <a href="#filetransfererror">`FileTransferError`</a> インターフェースから HTTP エラーレスポンスの詳細を取得できます。Web では利用できません。
 
 | Param         | Type                                                            |
 | ------------- | --------------------------------------------------------------- |
@@ -162,7 +162,7 @@ To get information about the HTTP error response when running Android and iOS (n
 addListener(eventName: "progress", listenerFunc: (progress: ProgressStatus) => void) => Promise<PluginListenerHandle>
 ```
 
-Add a listener to file transfer (download or upload) progress events.
+ファイルのダウンロードまたはアップロードの進捗を受け取るリスナーを登録します。
 
 | Param              | Type                                                                             |
 | ------------------ | -------------------------------------------------------------------------------- |
@@ -182,7 +182,7 @@ Add a listener to file transfer (download or upload) progress events.
 removeAllListeners() => Promise<void>
 ```
 
-Remove all listeners for this plugin.
+このプラグインのリスナーをすべて削除します。
 
 **Since:** 1.0.0
 
@@ -196,24 +196,24 @@ Remove all listeners for this plugin.
 
 | Prop       | Type                | Description                                                          | Since |
 | ---------- | ------------------- | -------------------------------------------------------------------- | ----- |
-| **`path`** | <code>string</code> | The path the file was downloaded to.                                 | 1.0.0 |
-| **`blob`** | <code>Blob</code>   | The blob data of the downloaded file. This is only available on web. | 1.0.0 |
+| **`path`** | <code>string</code> | ファイルのダウンロード先のパス。                                 | 1.0.0 |
+| **`blob`** | <code>Blob</code>   | ダウンロードしたファイルの Blob データ。Web でのみ利用できます。 | 1.0.0 |
 
 
 #### DownloadFileOptions
 
 | Prop                        | Type                                                | Description                                                                                                                                                                                                                                                                 | Since |
 | --------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| **`url`**                   | <code>string</code>                                 | The URL to download the file from.                                                                                                                                                                                                                                          | 1.0.0 |
-| **`path`**                  | <code>string</code>                                 | The full file path the downloaded file should be moved to. You may use a plugin like `@capacitor/filesystem` to get a complete file path.                                                                                                                                   | 1.0.0 |
-| **`progress`**              | <code>boolean</code>                                | If true, progress event will be dispatched on every chunk received. See addListener() for more information. Chunks are throttled to every 100ms on Android/iOS to avoid slowdowns. Default is `false`.                                                                      | 1.0.0 |
-| **`method`**                | <code>string</code>                                 | The Http Request method to run. (Default is GET)                                                                                                                                                                                                                            | 1.0.0 |
-| **`params`**                | <code><a href="#httpparams">HttpParams</a></code>   | URL parameters to append to the request. This <a href="#httpparams">`HttpParams`</a> interface comes from `@capacitor/core`.                                                                                                                                                | 1.0.0 |
-| **`headers`**               | <code><a href="#httpheaders">HttpHeaders</a></code> | Http Request headers to send with the request. This <a href="#httpheaders">`HttpHeaders`</a> interface comes from `@capacitor/core`.                                                                                                                                        | 1.0.0 |
-| **`readTimeout`**           | <code>number</code>                                 | How long to wait to read additional data in milliseconds. Resets each time new data is received. Default is 60,000 milliseconds (1 minute). Not supported on web.                                                                                                           | 1.0.0 |
-| **`connectTimeout`**        | <code>number</code>                                 | How long to wait for the initial connection in milliseconds. Default is 60,000 milliseconds (1 minute). In iOS, there's no real distinction between `connectTimeout`and `readTimeout`. Plugin tries to use `connectTimeout`, if not uses `readTimeout`, if not uses default | 1.0.0 |
-| **`disableRedirects`**      | <code>boolean</code>                                | Sets whether automatic HTTP redirects should be disabled                                                                                                                                                                                                                    | 1.0.0 |
-| **`shouldEncodeUrlParams`** | <code>boolean</code>                                | Use this option if you need to keep the URL unencoded in certain cases (already encoded, azure/firebase testing, etc.). The default is `true`. Not supported on web.                                                                                                        | 1.0.0 |
+| **`url`**                   | <code>string</code>                                 | ダウンロード元の URL。                                                                                                                                                                                                                                          | 1.0.0 |
+| **`path`**                  | <code>string</code>                                 | ダウンロードしたファイルの保存先を示すフルパス。`@capacitor/filesystem` などのプラグインで取得できます。                                                                                                                                   | 1.0.0 |
+| **`progress`**              | <code>boolean</code>                                | `true` にすると、チャンクを受信するたびに進捗イベントが発生します。詳しくは addListener() を参照してください。Android と iOS では処理の遅延を防ぐため、通知間隔は最短 100 ミリ秒です。デフォルトは `false` です。                                                                      | 1.0.0 |
+| **`method`**                | <code>string</code>                                 | HTTP メソッド。デフォルトは GET です。                                                                                                                                                                                                                            | 1.0.0 |
+| **`params`**                | <code><a href="#httpparams">HttpParams</a></code>   | リクエストに追加する URL パラメーター。<a href="#httpparams">`HttpParams`</a> は `@capacitor/core` のインターフェースです。                                                                                                                                                | 1.0.0 |
+| **`headers`**               | <code><a href="#httpheaders">HttpHeaders</a></code> | リクエストとともに送信する HTTP ヘッダー。<a href="#httpheaders">`HttpHeaders`</a> は `@capacitor/core` のインターフェースです。                                                                                                                                        | 1.0.0 |
+| **`readTimeout`**           | <code>number</code>                                 | 次のデータを受信するまでの待ち時間（ミリ秒）。データを受信するたびにリセットされます。デフォルトは 60,000 ミリ秒（1 分）です。Web では利用できません。                                                                                                           | 1.0.0 |
+| **`connectTimeout`**        | <code>number</code>                                 | 初回接続の待ち時間（ミリ秒）。デフォルトは 60,000 ミリ秒（1 分）です。iOS では `connectTimeout` と `readTimeout` を区別せず、`connectTimeout`、`readTimeout`、デフォルト値の順に最初に指定された値を使用します。 | 1.0.0 |
+| **`disableRedirects`**      | <code>boolean</code>                                | HTTP の自動リダイレクトを無効にするかどうか。                                                                                                                                                                                                                    | 1.0.0 |
+| **`shouldEncodeUrlParams`** | <code>boolean</code>                                | URL をエンコードしたくない場合（すでにエンコード済みの場合や Azure、Firebase でのテストなど）に指定します。デフォルトは `true` です。Web では利用できません。                                                                                                        | 1.0.0 |
 
 
 #### HttpParams
@@ -226,30 +226,30 @@ Remove all listeners for this plugin.
 
 | Prop               | Type                                    | Description                                            | Since |
 | ------------------ | --------------------------------------- | ------------------------------------------------------ | ----- |
-| **`bytesSent`**    | <code>number</code>                     | Total number of bytes uploaded                         | 1.0.0 |
-| **`responseCode`** | <code>string</code>                     | HTTP response code for the upload                      | 1.0.0 |
-| **`response`**     | <code>string</code>                     | HTTP response body from the upload (when available)    | 1.0.0 |
-| **`headers`**      | <code>{ [key: string]: string; }</code> | HTTP headers from the upload response (when available) | 1.0.0 |
+| **`bytesSent`**    | <code>number</code>                     | アップロードした合計バイト数。                         | 1.0.0 |
+| **`responseCode`** | <code>string</code>                     | アップロードに対する HTTP レスポンスコード。                      | 1.0.0 |
+| **`response`**     | <code>string</code>                     | アップロードに対する HTTP レスポンスの本文（取得できた場合）。    | 1.0.0 |
+| **`headers`**      | <code>{ [key: string]: string; }</code> | アップロードに対する HTTP レスポンスのヘッダー（取得できた場合）。 | 1.0.0 |
 
 
 #### UploadFileOptions
 
 | Prop                        | Type                                                | Description                                                                                                                                                                                                                                                                                                                                                                    | Since |
 | --------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- |
-| **`url`**                   | <code>string</code>                                 | The URL to upload the file to.                                                                                                                                                                                                                                                                                                                                                 | 1.0.0 |
-| **`path`**                  | <code>string</code>                                 | Full file path of the file to upload. You may use a plugin like `@capacitor/filesystem` to get a complete file path.                                                                                                                                                                                                                                                           | 1.0.0 |
-| **`blob`**                  | <code>Blob</code>                                   | Blob data to upload. Will use this instead of path if provided. This is only available on web.                                                                                                                                                                                                                                                                                 | 1.0.0 |
-| **`chunkedMode`**           | <code>boolean</code>                                | Whether to upload data in a chunked streaming mode. Not supported on web. Note: The upload uses `Content-Type: multipart/form-data`, when `chunkedMode` is `true`. Depending on your backend server, this can cause the upload to fail. If your server expects a raw stream (e.g. `application/octet-stream`), you must explicitly set the `Content-Type` header in `headers`. | 1.0.0 |
-| **`mimeType`**              | <code>string</code>                                 | Mime type of the data to upload. Only used if "Content-Type" header was not provided.                                                                                                                                                                                                                                                                                          | 1.0.0 |
-| **`fileKey`**               | <code>string</code>                                 | Type of form element. The default is set to "file". Only used if "Content-Type" header was not provided.                                                                                                                                                                                                                                                                       | 1.0.0 |
-| **`progress`**              | <code>boolean</code>                                | If true, progress event will be dispatched on every chunk received. See addListener() for more information. Chunks are throttled to every 100ms on Android/iOS to avoid slowdowns. Default is `false`.                                                                                                                                                                         | 1.0.0 |
-| **`method`**                | <code>string</code>                                 | The Http Request method to run. (Default is POST)                                                                                                                                                                                                                                                                                                                              | 1.0.0 |
-| **`params`**                | <code><a href="#httpparams">HttpParams</a></code>   | URL parameters to append to the request. This <a href="#httpparams">`HttpParams`</a> interface comes from `@capacitor/core`.                                                                                                                                                                                                                                                   | 1.0.0 |
-| **`headers`**               | <code><a href="#httpheaders">HttpHeaders</a></code> | Http Request headers to send with the request. This <a href="#httpheaders">`HttpHeaders`</a> interface comes from `@capacitor/core`.                                                                                                                                                                                                                                           | 1.0.0 |
-| **`readTimeout`**           | <code>number</code>                                 | How long to wait to read additional data in milliseconds. Resets each time new data is received. Default is 60,000 milliseconds (1 minute). Not supported on web.                                                                                                                                                                                                              | 1.0.0 |
-| **`connectTimeout`**        | <code>number</code>                                 | How long to wait for the initial connection in milliseconds. Default is 60,000 milliseconds (1 minute). Not supported on web. In iOS, there's no real distinction between `connectTimeout`and `readTimeout`. Plugin tries to use `connectTimeout`, if not uses `readTimeout`, if not uses default                                                                              | 1.0.0 |
-| **`disableRedirects`**      | <code>boolean</code>                                | Sets whether automatic HTTP redirects should be disabled. Not supported on web.                                                                                                                                                                                                                                                                                                | 1.0.0 |
-| **`shouldEncodeUrlParams`** | <code>boolean</code>                                | Use this option if you need to keep the URL unencoded in certain cases (already encoded, azure/firebase testing, etc.). The default is `true`. Not supported on web.                                                                                                                                                                                                           | 1.0.0 |
+| **`url`**                   | <code>string</code>                                 | アップロード先の URL。                                                                                                                                                                                                                                                                                                                                                 | 1.0.0 |
+| **`path`**                  | <code>string</code>                                 | アップロードするファイルのフルパス。`@capacitor/filesystem` などのプラグインで取得できます。                                                                                                                                                                                                                                                           | 1.0.0 |
+| **`blob`**                  | <code>Blob</code>                                   | アップロードする Blob データ。指定すると path より優先されます。Web でのみ利用できます。                                                                                                                                                                                                                                                                                 | 1.0.0 |
+| **`chunkedMode`**           | <code>boolean</code>                                | データをチャンク単位でストリーミング送信するかどうか。Web では利用できません。`chunkedMode` が `true` の場合は `Content-Type: multipart/form-data` を使用するため、サーバーによってはアップロードに失敗します。サーバーが生のストリーム（`application/octet-stream` など）を想定している場合は、`headers` で `Content-Type` を明示してください。 | 1.0.0 |
+| **`mimeType`**              | <code>string</code>                                 | アップロードするデータの MIME タイプ。「Content-Type」ヘッダーを指定していない場合のみ使用します。                                                                                                                                                                                                                                                                                          | 1.0.0 |
+| **`fileKey`**               | <code>string</code>                                 | フォーム要素の種類。デフォルトは "file" です。「Content-Type」ヘッダーを指定していない場合のみ使用します。                                                                                                                                                                                                                                                                       | 1.0.0 |
+| **`progress`**              | <code>boolean</code>                                | `true` にすると、チャンクを受信するたびに進捗イベントが発生します。詳しくは addListener() を参照してください。Android と iOS では処理の遅延を防ぐため、通知間隔は最短 100 ミリ秒です。デフォルトは `false` です。                                                                                                                                                                         | 1.0.0 |
+| **`method`**                | <code>string</code>                                 | HTTP メソッド。デフォルトは POST です。                                                                                                                                                                                                                                                                                                                              | 1.0.0 |
+| **`params`**                | <code><a href="#httpparams">HttpParams</a></code>   | リクエストに追加する URL パラメーター。<a href="#httpparams">`HttpParams`</a> は `@capacitor/core` のインターフェースです。                                                                                                                                                                                                                                                   | 1.0.0 |
+| **`headers`**               | <code><a href="#httpheaders">HttpHeaders</a></code> | リクエストとともに送信する HTTP ヘッダー。<a href="#httpheaders">`HttpHeaders`</a> は `@capacitor/core` のインターフェースです。                                                                                                                                                                                                                                           | 1.0.0 |
+| **`readTimeout`**           | <code>number</code>                                 | 次のデータを受信するまでの待ち時間（ミリ秒）。データを受信するたびにリセットされます。デフォルトは 60,000 ミリ秒（1 分）です。Web では利用できません。                                                                                                                                                                                                              | 1.0.0 |
+| **`connectTimeout`**        | <code>number</code>                                 | 初回接続の待ち時間（ミリ秒）。デフォルトは 60,000 ミリ秒（1 分）です。Web では利用できません。iOS では `connectTimeout` と `readTimeout` を区別せず、`connectTimeout`、`readTimeout`、デフォルト値の順に使用します。                                                                              | 1.0.0 |
+| **`disableRedirects`**      | <code>boolean</code>                                | HTTP の自動リダイレクトを無効にするかどうか。Web では利用できません。                                                                                                                                                                                                                                                                                                | 1.0.0 |
+| **`shouldEncodeUrlParams`** | <code>boolean</code>                                | URL をエンコードしたくない場合（すでにエンコード済みの場合や Azure、Firebase でのテストなど）に指定します。デフォルトは `true` です。Web では利用できません。                                                                                                                                                                                                           | 1.0.0 |
 
 
 #### PluginListenerHandle
@@ -263,48 +263,48 @@ Remove all listeners for this plugin.
 
 | Prop                   | Type                                | Description                                                                                                                         | Since |
 | ---------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| **`type`**             | <code>'download' \| 'upload'</code> | The type of transfer operation (download or upload).                                                                                | 1.0.0 |
-| **`url`**              | <code>string</code>                 | The url of the file associated with the transfer (download or upload).                                                              | 1.0.0 |
-| **`bytes`**            | <code>number</code>                 | The number of bytes transferred so far.                                                                                             | 1.0.0 |
-| **`contentLength`**    | <code>number</code>                 | The total number of bytes associated with the file transfer.                                                                        | 1.0.0 |
-| **`lengthComputable`** | <code>boolean</code>                | Whether or not the contentLength value is relevant. In some situations, the total number of bytes may not be possible to determine. | 1.0.0 |
+| **`type`**             | <code>'download' \| 'upload'</code> | 転送の種類（ダウンロードまたはアップロード）。                                                                                | 1.0.0 |
+| **`url`**              | <code>string</code>                 | 転送するファイルの URL。                                                              | 1.0.0 |
+| **`bytes`**            | <code>number</code>                 | 転送済みのバイト数。                                                                                             | 1.0.0 |
+| **`contentLength`**    | <code>number</code>                 | 転送するファイルの合計バイト数。                                                                        | 1.0.0 |
+| **`lengthComputable`** | <code>boolean</code>                | contentLength の値が有効かどうか。合計バイト数を取得できない場合があります。 | 1.0.0 |
 
 
 #### FileTransferError
 
 | Prop             | Type                                    | Description                                                                             | Since |
 | ---------------- | --------------------------------------- | --------------------------------------------------------------------------------------- | ----- |
-| **`code`**       | <code>string</code>                     | Code identifying the error: OS-PLUG-FLTR-XXXX                                           | 1.0.0 |
-| **`message`**    | <code>string</code>                     | Message informing of what went wrong                                                    | 1.0.0 |
-| **`source`**     | <code>string</code>                     | The source for the file transfer operation (a url for download, a file path for upload) | 1.0.0 |
-| **`target`**     | <code>string</code>                     | The target of the file transfer operation (a file path for download, a url for upload)  | 1.0.0 |
-| **`httpStatus`** | <code>number</code>                     | HTTP status code of the server response (if available)                                  | 1.0.0 |
-| **`headers`**    | <code>{ [key: string]: string; }</code> | HTTP headers from the server response (if available)                                    | 1.0.0 |
-| **`body`**       | <code>string</code>                     | HTTP error response body from the server (if available)                                 | 1.0.0 |
-| **`exception`**  | <code>string</code>                     | Exception message thrown on native side (if available)                                  | 1.0.0 |
+| **`code`**       | <code>string</code>                     | エラーを識別するコード（OS-PLUG-FLTR-XXXX）。                                           | 1.0.0 |
+| **`message`**    | <code>string</code>                     | エラーの内容を示すメッセージ。                                                    | 1.0.0 |
+| **`source`**     | <code>string</code>                     | 転送元。ダウンロード時は URL、アップロード時はファイルパスです。 | 1.0.0 |
+| **`target`**     | <code>string</code>                     | 転送先。ダウンロード時はファイルパス、アップロード時は URL です。  | 1.0.0 |
+| **`httpStatus`** | <code>number</code>                     | サーバーが返した HTTP ステータスコード（取得できた場合）。                                  | 1.0.0 |
+| **`headers`**    | <code>{ [key: string]: string; }</code> | サーバーが返した HTTP レスポンスヘッダー（取得できた場合）。                                    | 1.0.0 |
+| **`body`**       | <code>string</code>                     | サーバーが返した HTTP エラーレスポンスの本文（取得できた場合）。                                 | 1.0.0 |
+| **`exception`**  | <code>string</code>                     | ネイティブ側で発生した例外のメッセージ（取得できた場合）。                                  | 1.0.0 |
 
 </docgen-api>
 
 ### Errors
-The plugin returns the following errors with specific codes on iOS, Android, and Web:
+iOS、Android、Web では、エラーの内容に応じて次のコードが返されます。
 
 | Error code        | Platform(s)       | Description                      |
 |-------------------|-------------------|----------------------------------|
-| OS-PLUG-FLTR-0004 | Android, iOS      | The method's input parameters aren't valid. |
-| OS-PLUG-FLTR-0005 | Android, iOS      | Invalid server URL was provided or URL is empty. |
-| OS-PLUG-FLTR-0006 | Android, iOS      | Unable to perform operation, user denied permission request. |
-| OS-PLUG-FLTR-0007 | Android, iOS      | Operation failed because file does not exist. |
-| OS-PLUG-FLTR-0008 | Android, iOS, Web | Failed to connect to server. |
-| OS-PLUG-FLTR-0009 | Android, iOS      | The server responded with HTTP 304 – Not Modified. If you want to avoid this, check your headers related to HTTP caching. |
-| OS-PLUG-FLTR-0010 | Android, iOS      | The server responded with an HTTP error status code. |
-| OS-PLUG-FLTR-0011 | Android, iOS, Web | The operation failed with an error (generic error). |
+| OS-PLUG-FLTR-0004 | Android, iOS      | メソッドの引数が無効です。 |
+| OS-PLUG-FLTR-0005 | Android, iOS      | サーバーの URL が無効または空です。 |
+| OS-PLUG-FLTR-0006 | Android, iOS      | ユーザーが権限の要求を拒否したため、操作を実行できません。 |
+| OS-PLUG-FLTR-0007 | Android, iOS      | ファイルが存在しないため、操作に失敗しました。 |
+| OS-PLUG-FLTR-0008 | Android, iOS, Web | サーバーに接続できませんでした。 |
+| OS-PLUG-FLTR-0009 | Android, iOS      | サーバーが HTTP 304（Not Modified）を返しました。これを避けるには、HTTP キャッシュ関連のヘッダーを確認してください。 |
+| OS-PLUG-FLTR-0010 | Android, iOS      | サーバーが HTTP エラーステータスコードを返しました。 |
+| OS-PLUG-FLTR-0011 | Android, iOS, Web | 操作に失敗しました（汎用エラー）。 |
 
-When handling errors in your application, you can check the error code to determine the specific issue. The error object typically contains additional information such as:
+アプリでエラーを処理するときは、エラーコードから原因を特定できます。エラーオブジェクトには通常、次のような追加情報が含まれます。
 
-- `code`: The error code (as shown in the table above)
-- `message`: A human-readable description of the error
-- `source`: The source of the transfer (file path or URL)
-- `target`: The target of the transfer (file path or URL)
-- `httpStatus`: The HTTP status code (for HTTP errors)
-- `body`: The response body (for HTTP errors)
-- `headers`: The response headers (for HTTP errors)
+- `code`: エラーコード（上の表を参照）
+- `message`: エラーの内容を説明するメッセージ
+- `source`: 転送元のファイルパスまたは URL
+- `target`: 転送先のファイルパスまたは URL
+- `httpStatus`: HTTP ステータスコード（HTTP エラーの場合）
+- `body`: レスポンス本文（HTTP エラーの場合）
+- `headers`: レスポンスヘッダー（HTTP エラーの場合）

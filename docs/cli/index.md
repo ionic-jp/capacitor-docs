@@ -1,6 +1,6 @@
 ---
 title: CLI Reference
-description: Reference documentation for the Capacitor CLI
+description: Capacitor CLI のリファレンス
 contributors:
   - dotNetkow
 sidebar_label: 概要
@@ -9,7 +9,7 @@ slug: /cli
 
 # Capacitor CLI
 
-The Capacitor command-line interface (CLI) tool is used to develop Capacitor apps.
+Capacitor CLI は、Capacitor アプリを開発するためのコマンドラインツールです。
 
 ## CLI Reference
 
@@ -19,12 +19,12 @@ npx cap [-V] [-h] [<command>]
 
 <strong>Options:</strong>
 
-- `-V, --version` (optional): Output the version number
-- `-h, --help` (optional): Output usage information. Can be used with individual commands too.
+- `-V, --version`（任意）: バージョン番号を表示します。
+- `-h, --help`（任意）: 使い方を表示します。個々のコマンドにも指定できます。
 
-### Command List
+### コマンド一覧
 
-View all available CLI commands and options.
+利用できる CLI コマンドとオプションは以下のとおりです。
 
 - [`add`](/cli/commands/add.md)
 - [`build`](/cli/commands/build.md)
@@ -38,8 +38,8 @@ View all available CLI commands and options.
 - [`sync`](/cli/commands/sync.md)
 - [`update`](/cli/commands/update.md)
 
-## Additional Resources
+## 関連ドキュメント
 
-[Learn how to install the Capacitor CLI &#8250;](/main/getting-started/installation.md)
+[Capacitor CLI のインストール方法 &#8250;](/main/getting-started/installation.md)
 
-[Learn about the CLI workflow &#8250;](/main/basics/workflow.md)
+[CLI の開発ワークフロー &#8250;](/main/basics/workflow.md)

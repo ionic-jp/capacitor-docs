@@ -139,7 +139,7 @@ public void load() {
 
 ### アノテーションの変更
 
-> `@NativePlugin` アノテーションは Capacitor 9 で削除されました。プラグインで使用している場合は、[アップグレードガイド](/main/updating/plugins/3-0.md#use-the-new-capacitorplugin-annotation)を参照して `@CapacitorPlugin` に切り替えてください。
+> `@NativePlugin` アノテーションは Capacitor 9 で削除されました。プラグインで使用している場合は、[アップグレードガイド](/main/updating/plugins/3-0.md#新しい-capacitorplugin-アノテーションを使用する)を参照して `@CapacitorPlugin` に切り替えてください。
 
 ```diff
  @CapacitorPlugin(

@@ -1,6 +1,6 @@
 ---
 title: Privacy Screen Capacitor Plugin API
-description: The Privacy Screen plugin provides functionality to prevent sensitive information from being visible in app switchers and when leaving an app.
+description: Privacy Screen プラグインは、アプリの切り替え画面やアプリを離れる際に機密情報が表示されるのを防ぎます。
 custom_edit_url: https://github.com/ionic-team/capacitor-privacy-screen/blob/next/README.md
 editApiUrl: https://github.com/ionic-team/capacitor-privacy-screen/blob/next/src/definitions.ts
 sidebar_label: Privacy Screen
@@ -8,9 +8,9 @@ sidebar_label: Privacy Screen
 
 # @capacitor/privacy-screen
 
-The Privacy Screen plugin provides functionality to prevent sensitive information from being visible in app switchers and when leaving an app.
+Privacy Screen プラグインは、アプリの切り替え画面やアプリを離れる際に機密情報が表示されるのを防ぎます。
 
-> **Note:** This plugin is supported on Android and iOS platforms only. It is not available for web platforms.
+> **Note:** このプラグインは Android と iOS にのみ対応しています。Web では利用できません。
 
 ## Install
 
@@ -19,27 +19,27 @@ npm install @capacitor/privacy-screen
 npx cap sync
 ```
 
-### Platform Notes
+### プラットフォームごとの注意点
 
 #### Android
 
-##### FLAG_SECURE Behavior
-When the privacy screen is enabled, the plugin automatically applies Android's [`FLAG_SECURE`](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#FLAG_SECURE) flag to the window. This provides comprehensive content protection:
+##### FLAG_SECURE の動作
+プライバシー画面を有効にすると、プラグインは Android の [`FLAG_SECURE`](https://developer.android.com/reference/android/view/WindowManager.LayoutParams#FLAG_SECURE) フラグをウィンドウに設定し、次のように画面の内容を保護します。
 
-- **Screenshot Prevention**: Prevents users from taking screenshots or screen recordings of your app
-- **App Switcher/Recent Apps**: When the app appears in the recent apps view, FLAG_SECURE causes the system to show either a black screen or the last frame captured before FLAG_SECURE was applied (typically blank)
-- **Non-Secure Display Protection**: Prevents the window content from appearing on non-secure displays such as TVs, projectors, or screen mirroring to untrusted devices
-- **Live View Protection**: In cases where FLAG_SECURE doesn't fully protect content (such as with gesture navigation or live view fragments that can persist for minutes), the plugin displays a temporary privacy screen overlay. This overlay can be configured via `dimBackground` (shows a dim overlay) or shows the splash screen by default.
+- **スクリーンショットと画面録画**: ユーザーがアプリの画面を撮影・録画できなくなります。
+- **アプリの切り替え画面**: 最近使ったアプリの一覧では、FLAG_SECURE により、黒い画面か、フラグが設定される直前のフレーム（通常は空白）が表示されます。
+- **安全でないディスプレイへの表示**: テレビやプロジェクター、信頼されていない機器への画面ミラーリングなど、安全でない出力先にウィンドウの内容が表示されるのを防ぎます。
+- **ライブプレビュー**: ジェスチャーナビゲーションの使用時やライブプレビューの一部が数分間残る場合など、FLAG_SECURE だけでは内容を完全に保護できないときは、一時的にプライバシー画面を重ねます。デフォルトではスプラッシュ画面を表示し、`dimBackground` を指定すると背景を暗くできます。
 
-##### Navigation Method Differences
-The privacy screen behavior varies depending on how the user navigates away from the app:
-- **Recent Apps Button/Gesture**: The privacy dialog displays as configured when viewing the app switcher
-- **Home Button**: FLAG_SECURE ensures content protection in the app switcher snapshot
-- **Activity Background Events**: Controlled separately via `privacyModeOnActivityHidden` for scenarios like biometric prompts
+##### ナビゲーション方法による違い
+プライバシー画面の動作は、ユーザーがアプリを離れるときの操作によって異なります。
+- **最近使ったアプリを開くボタンやジェスチャー**: アプリの切り替え画面では、設定したとおりにプライバシーダイアログが表示されます。
+- **ホームボタン**: FLAG_SECURE により、アプリの切り替え画面に表示されるスナップショットの内容が保護されます。
+- **Activity がバックグラウンドに移る場合**: 生体認証のプロンプトを表示するときなどの動作は、`privacyModeOnActivityHidden` で個別に設定できます。
 
 ## Usage
 
-### Basic Usage
+### 基本的な使い方
 
 ```typescript
 import { PrivacyScreen } from '@capacitor/privacy-screen';
@@ -65,9 +65,9 @@ await PrivacyScreen.disable();
 const { enabled } = await PrivacyScreen.isEnabled();
 ```
 
-### Per-Screen Protection
+### 画面ごとに保護する
 
-You can enable and disable the privacy screen on specific screens by calling `enable()` when entering a screen and `disable()` when leaving. Note: Make sure to call the appropriate method whenever navigating between screens, including when using back navigation.
+特定の画面だけを保護するには、その画面を開いたときに `enable()` を、離れるときに `disable()` を呼び出します。戻る操作を含め、画面が切り替わるたびに適切なメソッドを呼び出してください。
 
 ```typescript
 import { PrivacyScreen } from '@capacitor/privacy-screen';
@@ -108,11 +108,11 @@ async function navigateToPublicScreen() {
 enable(config?: PrivacyScreenConfig | undefined) => Promise<{ success: boolean; }>
 ```
 
-Enable privacy screen protection
+プライバシー画面による保護を有効にします。
 
 | Param        | Type                                                                | Description                                           |
 | ------------ | ------------------------------------------------------------------- | ----------------------------------------------------- |
-| **`config`** | <code><a href="#privacyscreenconfig">PrivacyScreenConfig</a></code> | Optional configuration for platform-specific behavior |
+| **`config`** | <code><a href="#privacyscreenconfig">PrivacyScreenConfig</a></code> | プラットフォームごとの動作を指定する設定（任意）。 |
 
 **Returns:** <code>Promise&lt;{ success: boolean; }&gt;</code>
 
@@ -125,7 +125,7 @@ Enable privacy screen protection
 disable() => Promise<{ success: boolean; }>
 ```
 
-Disable privacy screen protection
+プライバシー画面による保護を無効にします。
 
 **Returns:** <code>Promise&lt;{ success: boolean; }&gt;</code>
 
@@ -138,7 +138,7 @@ Disable privacy screen protection
 isEnabled() => Promise<{ enabled: boolean; }>
 ```
 
-Check if privacy screen is currently enabled
+プライバシー画面が現在有効かどうかを確認します。
 
 **Returns:** <code>Promise&lt;{ enabled: boolean; }&gt;</code>
 

@@ -5,44 +5,44 @@ contributors:
   - eric-horodyski
 ---
 
-Capacitor collects anonymous telemetry data about general usage. This is an opt-out program that provides insight to the Capacitor team to help improve the product. By providing usage data, you help provide valuable insights that could shape the future of the product.
+Capacitor は、利用状況に関する匿名のデータを収集しています。Capacitor チームはこのデータをもとに製品を改善し、今後の開発方針を決めています。データ収集は無効にできます。
 
-You will be automatically enrolled after the Capacitor CLI successfully finishes its first command. You may opt-out at any time, wherein telemetry data will not be collected unless you opt back in. 
+Capacitor CLI で初めてコマンドが正常に完了すると、データ収集が自動的に有効になります。いつでも無効にでき、再び有効にするまでデータは収集されません。
 
-> **Note:** Telemetry does not run in non-interactive environments, such as CI servers, ensuring no data is collected in those scenarios. 
+> **Note:** CI サーバーなどの非対話型環境ではテレメトリーが動作しないため、データは収集されません。
 
-## Why?
+## データを収集する理由
 
-Anonymous usage data allows the team to gain insight into how Capacitor is being used. With this information, we can better prioritize fixes and features. It also provides the team with a better understanding of the developer experience.
+匿名の利用データから、チームは Capacitor の使われ方や開発者が実際に経験していることを把握し、不具合修正や新機能の優先順位を決められます。
 
-## What is Collected?
+## 収集するデータ
 
-Usage data is entirely anonymous and will only include the following:
+利用データはすべて匿名で、収集するのは次の項目のみです。
 
-* Timestamp
-* Command name, arguments, and selected flags
-* Command duration
-* Error message (if the command failed, no stacktrace included)
-* Capacitor machine ID (anonymous, generated ID)
-* Project ID (anonymous, generated ID)
-* Your operating system (Mac, Linux, Windows)
-* Versions of: NodeJS, Capacitor CLI, core, and official platforms and plugins
+* タイムスタンプ
+* コマンド名、引数、指定したフラグ
+* コマンドの実行時間
+* エラーメッセージ（コマンドが失敗した場合のみ。スタックトレースは含みません）
+* Capacitor のマシン ID（自動生成される匿名の ID）
+* プロジェクト ID（自動生成される匿名の ID）
+* 使用している OS（Mac、Linux、Windows）
+* Node.js、Capacitor CLI、コア、公式プラットフォームおよび公式プラグインのバージョン
 
-## How to opt in or out
+## データ収集の有効化と無効化
 
-You may opt out at any time from the program by running `npx cap telemetry off` in the root of your project:
+データ収集はいつでも無効にできます。プロジェクトのルートで `npx cap telemetry off` を実行してください。
 
 ```bash
 npx cap telemetry off
 ```
 
-You can check the status by running the following command in the root of your project:
+現在の設定を確認するには、プロジェクトのルートで次のコマンドを実行します。
 
 ```bash
 npx cap telemetry
 ```
 
-If you would like to rejoin the program and provide telemetry on your project then run the following command:
+データ収集を再び有効にするには、次のコマンドを実行します。
 
 ```bash
 npx cap telemetry on

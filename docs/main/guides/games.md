@@ -1,18 +1,18 @@
 ---
-title: Games
-description: Game development with Capacitor
+title: ゲーム
+description: Capacitor を使ったゲーム開発
 slug: /guides/games
 ---
 
-# Game Development with Capacitor
+# Capacitor を使ったゲーム開発
 
-Capacitor is a great platform for building cross-platform games. With broad support for WebGL and canvas rendering, developers can build high-performance game experiences on modern mobile devices.
+Capacitor はクロスプラットフォームのゲーム開発に適しています。WebGL や Canvas による描画を幅広くサポートしているため、モバイル端末上で高いパフォーマンスを発揮するゲームを開発できます。
 
-We generally recommend building with a game engine, which will provide primitives for common game objects and features, though developers are free to build from scratch.
+ゲームを一から作ることもできますが、一般的にはゲームエンジンの利用をお勧めします。よく使うゲームオブジェクトや機能があらかじめ用意されています。
 
 ## Phaser + Capacitor
 
-[Phaser](https://phaser.io/) is one of the most popular web-based game development engines.
+[Phaser](https://phaser.io/) は、Web 向けの代表的なゲームエンジンの一つです。
 
-To get started building games with Capacitor and Phaser, see the [Bring your Phaser game to iOS and Android with Capacitor](https://phaser.io/tutorials/bring-your-phaser-game-to-ios-and-android-with-capacitor)
+Capacitor と Phaser でゲームを開発する手順は、[Bring your Phaser game to iOS and Android with Capacitor](https://phaser.io/tutorials/bring-your-phaser-game-to-ios-and-android-with-capacitor) を参照してください。
 

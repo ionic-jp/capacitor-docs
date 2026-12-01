@@ -9,23 +9,23 @@ contributors:
 slug: /apis
 ---
 
-# Official Plugins
+# 公式プラグイン
 
-The Official Plugins are a set of Capacitor plugins maintained by the Capacitor team that provide access to commonly used native APIs.
+公式プラグインは Capacitor チームがメンテナンスしており、よく使われるネイティブ API を Capacitor アプリから利用できます。
 
-The API documentation for these plugins can be found below.
+各プラグインの API ドキュメントは、以下の一覧から参照できます。
 
-## Versioning
+## バージョン管理
 
-### npm Tags (`latest` and `latest-X`)
+### npm タグ（`latest` と `latest-X`）
 
-Capacitor provides special npm distribution tags to make installing compatible plugin versions easier.
+Capacitor では、互換性のあるバージョンのプラグインをインストールしやすいように、専用の npm タグを用意しています。
 
-- The `latest` tag installs the most recent plugin version available.
-- Use `latest-X` (for example, `latest-7`) to install the most recent version of official Capacitor plugins compatible with Capacitor X.
-- These tags express Capacitor version compatibility, not the plugin's own version number. A plugin may be at v2 or v3 and still be the correct release for `latest-7`.
-- These tags are intended for use in `npm install` commands and will resolve to the appropriate range in your `package.json`.
-- This tagging convention applies to official Capacitor plugins and may not be consistently supported by community plugins.
+- `latest` タグは、そのプラグインの最新版をインストールします。
+- Capacitor X に対応する公式プラグインの最新版をインストールするには、`latest-X`（例: `latest-7`）を使います。
+- タグの数字は対応する Capacitor のバージョンを示します。たとえば `latest-7` でインストールされるプラグイン自体のバージョンは v2 や v3 のこともあります。
+- `npm install` でこれらのタグを指定すると、対応するバージョン範囲が `package.json` に記録されます。
+- このタグの付け方は公式プラグインのものです。コミュニティプラグインでも同じタグを使えるとは限りません。
 
 **Example:**
 ```bash
@@ -35,7 +35,7 @@ npm install @capacitor/device@latest-7
 # example: v7.0.2
 ```
 
-## List of Official Plugins
+## 公式プラグイン一覧
 
 - [Action Sheet](/apis/action-sheet.md)
 - [App Launcher](/apis/app-launcher.md)
@@ -78,4 +78,4 @@ npm install @capacitor/device@latest-7
 
 ## GitHub
 
-You can find the source for these plugins [on GitHub](https://github.com/ionic-team/capacitor-plugins).
+プラグインのソースコードは [GitHub](https://github.com/ionic-team/capacitor-plugins) で公開しています。

@@ -1,6 +1,6 @@
 ---
 title: File Viewer Capacitor Plugin API
-description: The FileViewer API provides mechanisms for opening files and previewing media. Not available on web.
+description: FileViewer API を使うと、ファイルを開いたり、メディアをプレビューしたりできます。Web では利用できません。
 custom_edit_url: https://github.com/ionic-team/capacitor-file-viewer/blob/next/packages/capacitor-plugin/README.md
 editApiUrl: https://github.com/ionic-team/capacitor-file-viewer/blob/next/packages/capacitor-plugin/src/definitions.ts
 sidebar_label: File Viewer
@@ -8,9 +8,9 @@ sidebar_label: File Viewer
 
 # @capacitor/file-viewer
 
-The FileViewer API provides mechanisms for opening files and previewing media. Not available on web.
+FileViewer API を使うと、ファイルを開いたり、メディアをプレビューしたりできます。Web では利用できません。
 
-The media preview methods are currently only supported on iOS. It uses a built-in player.
+メディアのプレビューは現在 iOS のみ対応しており、内蔵プレーヤーを使用します。
 
 ## Install
 
@@ -54,14 +54,14 @@ const previewMedia = async () => {
 
 </docgen-index>
 
-For list of existing error codes, see [Errors](#errors).
+エラーコードの一覧は [Errors](#errors) を参照してください。
 
 <docgen-api>
 <!--Update the source file JSDoc comments and rerun docgen to update the docs below-->
 
 File Viewer API
 
-Only available in Native Android and iOS; not available for Web / PWAs.
+Android と iOS のネイティブアプリでのみ利用できます。Web や PWA では利用できません。
 
 ### openDocumentFromLocalPath(...)
 
@@ -69,7 +69,7 @@ Only available in Native Android and iOS; not available for Web / PWAs.
 openDocumentFromLocalPath(options: OpenFromLocalPathOptions) => Promise<void>
 ```
 
-Open a file stored in the local file system
+ローカルファイルシステムに保存されたファイルを開きます。
 
 | Param         | Type                                                                          |
 | ------------- | ----------------------------------------------------------------------------- |
@@ -86,7 +86,7 @@ Open a file stored in the local file system
 openDocumentFromResources(options: OpenFromResourcesOptions) => Promise<void>
 ```
 
-Open an app resource file
+アプリのリソースに含まれるファイルを開きます。
 
 | Param         | Type                                                                          |
 | ------------- | ----------------------------------------------------------------------------- |
@@ -103,7 +103,7 @@ Open an app resource file
 openDocumentFromUrl(options: OpenFromUrlOptions) => Promise<void>
 ```
 
-Open a file from a remote url
+指定した URL のファイルを開きます。
 
 | Param         | Type                                                              |
 | ------------- | ----------------------------------------------------------------- |
@@ -120,8 +120,8 @@ Open a file from a remote url
 previewMediaContentFromLocalPath(options: PreviewMediaFromLocalPathOptions) => Promise<void>
 ```
 
-Preview a media file (namely, video) stored in the local file system.
-Only implemented in iOS. Android defaults to `openDocumentFromLocalPath`.
+ローカルファイルシステムに保存されたメディアファイル（動画）をプレビューします。
+プレビューは iOS でのみ利用できます。Android では `openDocumentFromLocalPath` と同じ動作になります。
 
 | Param         | Type                                                                          |
 | ------------- | ----------------------------------------------------------------------------- |
@@ -138,8 +138,8 @@ Only implemented in iOS. Android defaults to `openDocumentFromLocalPath`.
 previewMediaContentFromResources(options: PreviewMediaFromResourcesOptions) => Promise<void>
 ```
 
-Preview a media file (namely, video) from the app's resources.
-Only implemented in iOS. Android defaults to `openDocumentFromResources`.
+アプリのリソースに含まれるメディアファイル（動画）をプレビューします。
+プレビューは iOS でのみ利用できます。Android では `openDocumentFromResources` と同じ動作になります。
 
 | Param         | Type                                                                          |
 | ------------- | ----------------------------------------------------------------------------- |
@@ -156,8 +156,8 @@ Only implemented in iOS. Android defaults to `openDocumentFromResources`.
 previewMediaContentFromUrl(options: PreviewMediaFromUrlOptions) => Promise<void>
 ```
 
-Preview a media file (namely, video) from a remote url.
-Only implemented in iOS. Android defaults to `openDocumentFromUrl`.
+指定した URL のメディアファイル（動画）をプレビューします。
+プレビューは iOS でのみ利用できます。Android では `openDocumentFromUrl` と同じ動作になります。
 
 | Param         | Type                                                              |
 | ------------- | ----------------------------------------------------------------- |
@@ -175,21 +175,21 @@ Only implemented in iOS. Android defaults to `openDocumentFromUrl`.
 
 | Prop       | Type                | Description                                | Since |
 | ---------- | ------------------- | ------------------------------------------ | ----- |
-| **`path`** | <code>string</code> | The full absolute path to the file to open | 1.0.0 |
+| **`path`** | <code>string</code> | 開くファイルの絶対パス。 | 1.0.0 |
 
 
 #### OpenFromResourcesOptions
 
 | Prop       | Type                | Description                                    | Since |
 | ---------- | ------------------- | ---------------------------------------------- | ----- |
-| **`path`** | <code>string</code> | The relative path to the resource file to open | 1.0.0 |
+| **`path`** | <code>string</code> | 開くリソースファイルの相対パス。 | 1.0.0 |
 
 
 #### OpenFromUrlOptions
 
 | Prop      | Type                | Description                                 | Since |
 | --------- | ------------------- | ------------------------------------------- | ----- |
-| **`url`** | <code>string</code> | The remote url pointing to the file to open | 1.0.0 |
+| **`url`** | <code>string</code> | 開くファイルの URL。 | 1.0.0 |
 
 
 ### Type Aliases
@@ -213,7 +213,7 @@ Only implemented in iOS. Android defaults to `openDocumentFromUrl`.
 
 ### Errors
 
-The plugin returns the following errors with specific codes on native Android and iOS:
+Android と iOS のネイティブアプリでは、エラーの内容に応じて次のコードが返されます。
 
 | Error code        | Platform(s)      | Message                      |
 |-------------------|------------------|------------------------------|
