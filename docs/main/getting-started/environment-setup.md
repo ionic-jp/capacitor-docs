@@ -10,16 +10,43 @@ Capacitor has three officially supported application targets: Android, iOS, and 
 
 ## Core Requirements
 
-In order to develop any application with Capacitor, you will need NodeJS 22 or higher installed. You can install Node by using the installer on [the Node website](https://nodejs.org), using [Volta](https://volta.sh/): a JavaScript tools manager, or installing it with a package manager like [homebrew](https://brew.sh/), or [Chocolatey](https://chocolatey.org/).
+Capacitor アプリの開発には Node.js 24 以降が必要です。[Node.js 公式サイト](https://nodejs.org)のインストーラー、JavaScript ツールマネージャーの [Volta](https://volta.sh/)、または [Homebrew](https://brew.sh/) や [Chocolatey](https://chocolatey.org/) などのパッケージマネージャーでインストールできます。
 
 Once you have installed Node, open your terminal of choice and type in the following command to make sure node is properly installed
 
 ```bash
 node --version
-# v22.21.1
+# v24.19.0
 ```
 
 With Node installed, you can get started with creating Progressive Web Applications (PWA) with Capacitor.
+
+### npm 12
+
+npm 12 では、Capacitor プロジェクトに影響するデフォルトの動作が2つ変わりました。yarn または pnpm を使う場合、この節の手順は不要です。
+
+#### インストールスクリプトのブロック
+
+npm 12 では、承認するまで依存パッケージのインストールスクリプトが実行されません。`npm install` 自体は成功するため、ビルドの失敗や実行時に一部機能が動作しないことで初めて気付く場合があります。
+
+`npx cap doctor` を実行すると、スクリプトがブロックされたパッケージの一覧を確認できます。`npx cap migrate` でも報告されます。実行を許可するには各パッケージを承認し、再ビルドします。
+
+```bash
+npm install-scripts approve <package>
+npm rebuild
+```
+
+承認だけではスクリプトは実行されないので、`npm rebuild` を実行してください。承認はバージョン単位のため、パッケージの更新後は同じ手順を繰り返します。
+
+#### Git の依存関係
+
+npm 12 は Git リポジトリからのインストールを拒否し、`EALLOWGIT` エラーを返します。リリース前の Capacitor の修正を試すには、GitHub の代わりに npm の `nightly` 版または `dev` 版をインストールします。
+
+```bash
+npm install @capacitor/core@nightly
+```
+
+Git の依存関係が必要な場合は、`--allow-git=root` を渡し、プロジェクトの `package.json` に記載した Git 依存関係を許可します。
 
 ## iOS Requirements
 
@@ -34,7 +61,7 @@ Once you've installed the core requirements, as well as Xcode, Xcode Command Lin
 
 ### Xcode
 
-Xcode is Apple's IDE for creating native macOS, iOS, and iPadOS applications. You can install Xcode by [using the Apple App Store](https://apps.apple.com/us/app/xcode/id497799835?mt=12) on your Mac. Capacitor 8 requires a minimum of Xcode 26.0.
+Xcode は、macOS、iOS、iPadOS のネイティブアプリを開発するための Apple の IDE です。Mac の [App Store](https://apps.apple.com/us/app/xcode/id497799835?mt=12) からインストールできます。Capacitor 9 には Xcode 27.0 以降が必要です。
 
 ### Xcode Command Line Tools
 
@@ -120,16 +147,16 @@ Once you've installed the core requirements, as well as an Android SDK with Andr
 
 ### Android Studio
 
-Android Studio is Google's IDE for creating native Android applications. You can install Android Studio by going to the [Android Studio download page](https://developer.android.com/studio). Capacitor 8 requires a minimum of Android Studio 2025.2.1.
+Android Studio は、Android ネイティブアプリを開発するための Google の IDE です。[Android Studio のダウンロードページ](https://developer.android.com/studio)からインストールできます。Capacitor 9 には Android Studio 2026.1.4 以降が必要です。
 
 ### Android SDK
 
 Once Android Studio has been installed, you need to install an Android SDK package.
 
-Developing Android apps requires some Android SDK packages to be installed. Make sure to install the Android SDK Tools, and a version of the Android SDK Platforms for API 24 or greater.
+Android アプリの開発には Android SDK のパッケージが必要です。Android SDK Tools と、API 26 以降の Android SDK Platforms をインストールしてください。
 
 In Android Studio, open **Tools -> SDK Manager** from the menu and install the platform versions you'd like to test with in the **SDK Platforms** tab:
 
 ![SDK Platforms](/img/v6/docs/android/sdk-platforms.png)
 
-To get started, you only need to install one API version. In the above image, the SDKs for Android 9 (API 28) and Android 10 (API 29) are installed. The latest stable version is Android 16 (API 36).
+開発を始めるには、API を1バージョンだけインストールすれば十分です。上の画像では Android 9（API 28）と Android 10（API 29）の SDK が選択されています。最新の安定版は Android 17（API 37）です。

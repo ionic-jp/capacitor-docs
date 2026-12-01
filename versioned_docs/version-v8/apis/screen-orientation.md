@@ -24,9 +24,24 @@ For also lock presented View Controllers, this code can be added to the app's `A
 
 ```swift
 func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
-  return UIInterfaceOrientationMask(rawValue: (self.window!.rootViewController as! CAPBridgeViewController).supportedInterfaceOrientations.rawValue)
+  guard let bridgeViewController = window?.rootViewController as? CAPBridgeViewController else {
+    return .all
+  }
+  return bridgeViewController.supportedInterfaceOrientations
 }
 ```
+
+> **警告**
+>
+> 以前のコード例を適用済みの場合も更新してください。Capacitor 8.5 以降は UIScene ライフサイクルを使用し、ウィンドウは `SceneDelegate` が所有します。`AppDelegate` の `self.window` は常に `nil` なので、以前の例のままでは起動時にクラッシュします。代わりにメソッドに渡された `window` から root view controller を取得してください。
+>
+> ```diff
+> - return UIInterfaceOrientationMask(rawValue: (self.window!.rootViewController as! CAPBridgeViewController).supportedInterfaceOrientations.rawValue)
+> + guard let bridgeViewController = window?.rootViewController as? CAPBridgeViewController else {
+> +   return .all
+> + }
+> + return bridgeViewController.supportedInterfaceOrientations
+> ```
 
 ### iPad Orientation Lock
 

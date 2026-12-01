@@ -1,8 +1,8 @@
 ---
 title: InAppBrowser Capacitor Plugin API
 description: The InAppBrowser Plugin provides a web browser view that allows you to load any web page externally. It behaves as a standard web browser and is useful to load untrusted content without risking your application's security. It offers three different ways to open URLs; in a WebView, in an in-app system browser (Custom Tabs for Android and SFSafariViewController for iOS), and in the device's default browser.
-custom_edit_url: https://github.com/ionic-team/capacitor-os-inappbrowser/blob/main/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-os-inappbrowser/blob/main/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-os-inappbrowser/blob/next/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-os-inappbrowser/blob/next/src/definitions.ts
 sidebar_label: InAppBrowser
 ---
 
@@ -22,21 +22,13 @@ npx cap sync
 - iOS
 - Android
 
-#### Android
-
-The InAppBrowser plugin requires a minimum Android SDK target of 26. This is higher than the default that comes with your Capacitor application. You can update this value in your `android/variables.gradle` file.
-
-```gradle
-ext {
-    minSdkVersion = 26
-}
-```
+### Android
 
 #### LocalStorage Isolation
 The `openInWebView` option provides isolation for `localStorage` and `cookies` to ensure that content loaded in the InAppBrowser does not interfere with the main application's storage.
 
 - **iOS**: Storage is isolated by default.
-- **Android (API 28+)**: Storage is **isolated by default** by running the InAppBrowser in a separate process (`:OSInAppBrowser`) with a dedicated data directory suffix.
+- **Android（API 28 以降）**: バージョン 4.0.0 以降、InAppBrowser は専用のデータディレクトリ接尾辞を持つ別プロセス（`:OSInAppBrowser`）で実行され、**ストレージはデフォルトで分離されます**。
 - **Android (API < 28)**: Storage is **shared** with the main application due to platform limitations.
 
 ### Opting-out of Isolation (Android)
@@ -50,7 +42,27 @@ Disabling isolation reduces the security of your app by allowing potentially unt
 
 :::warning
 
-**Breaking Change (Android)**: Apps upgrading to this version will lose any existing `localStorage` or cookies previously stored by the InAppBrowser on the first run. This is because the WebView now runs in a separate process with its own data directory. Users may need to re-authenticate with websites that relied on persisted session data.
+**Android の破壊的変更**: 4.0.0 以降に更新すると、初回起動時に、以前 InAppBrowser に保存した `localStorage` と Cookie が引き継がれません。WebView が専用データディレクトリを持つ別プロセスで動作するためです。保存済みセッションを使うサイトでは、再ログインが必要になることがあります。
+
+:::
+
+#### Permissions (Android)
+プラグインの Android マニフェストで宣言した `INTERNET`、`CAMERA`、`RECORD_AUDIO`、`MODIFY_AUDIO_SETTINGS` は、自動的にアプリのマニフェストにマージされます。
+
+:::warning
+
+**Android の破壊的変更**: バージョン 5.0.0 以降、プラグインは `ACCESS_COARSE_LOCATION` と `ACCESS_FINE_LOCATION` を宣言しません。これらはプラグインの基本機能には不要な機密性の高い権限です。アプリで必要な場合に限り追加してください。
+
+宣言しない場合、Web View に読み込んだページからの位置情報リクエストは拒否されます。位置情報を使用する場合は、アプリの `android/app/src/main/AndroidManifest.xml` に次の権限を追加してください。
+
+```xml
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+```
+
+おおよその位置だけで十分な場合など、用途に応じて片方だけを宣言できます。プラグインはアプリが宣言した位置情報権限だけを要求します。
+
+Google Play は位置情報を機密性の高い権限として扱います。これらの権限を追加する場合、必要な理由を Play Console で申告するよう求められることがあります。要件は Google の[機密情報にアクセスする権限と API の説明](https://support.google.com/googleplay/android-developer/answer/9799150)を参照してください。
 
 :::
 
@@ -266,12 +278,13 @@ Defines the options for opening a URL in the web view.
 
 #### AndroidWebViewOptions
 
-| Prop               | Type                 | Description                                                                                                                                |
-| ------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`allowZoom`**    | <code>boolean</code> | Shows the Android browser's zoom controls.                                                                                                 |
-| **`hardwareBack`** | <code>boolean</code> | Uses the hardware back button to navigate backwards through the Web View's history. If there is no previous page, the Web View will close. |
-| **`pauseMedia`**   | <code>boolean</code> | Makes the Web View pause/resume with the app to stop background audio.                                                                     |
-| **`isIsolated`**   | <code>boolean</code> | Whether to run the InAppBrowser in an isolated process. Android only. Defaults to true.                                                    |
+| Prop                     | Type                  | Description                                                                                                                                                                                                                                                                                                  |
+| ------------------------ | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`allowZoom`**          | <code>boolean</code>  | Android ブラウザーのズームコントロールを表示します。                                                                                                                                                                                                                                                                   |
+| **`hardwareBack`**       | <code>boolean</code>  | 端末の戻るボタンで Web View の履歴を戻ります。前のページがなければ Web View を閉じます。                                                                                                                                                                   |
+| **`pauseMedia`**         | <code>boolean</code>  | アプリに合わせて Web View を一時停止・再開し、バックグラウンドでの音声再生を止めます。                                                                                                                                                                                                                                       |
+| **`isIsolated`**         | <code>boolean</code>  | InAppBrowser を分離したプロセスで実行するかどうか。Android 専用で、デフォルトは true です。                                                                                                                                                                                                                      |
+| **`successUrlPatterns`** | <code>string[]</code> | ページを読み込むたびに照合する正規表現の一覧です。どれかに一致すると、ホストアプリの JS が応答できるかにかかわらず、ネイティブ側で Web View を閉じます。Android 専用です。リダイレクト先の完了 URL が決まっていて、その URL を読み込んだら確実に閉じたい場合に使えます。 |
 
 
 #### iOSWebViewOptions

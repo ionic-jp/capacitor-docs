@@ -120,20 +120,59 @@ Androidでは、Capacitorがプラグインを見つけられない場合やWebV
 
 それでも「Plugin not implemented」エラーが発生する場合は、Service Workerを使用していないことを確認してください。Service WorkerはCapacitorとプラグインのコードの注入を妨げます。Service Workerを使用したい場合は、[この回避策](https://github.com/ionic-team/capacitor/issues/1655#issuecomment-579229390)を使用して注入を機能させることができます。
 
-## ProGuardの使用
+## R8 の使用
 
-ProGuardは、アプリを縮小、難読化、およびサイズ削減するために使用されるツールです。`build.gradle`の`minifyEnabled`オプションを`true`に設定することで有効になります。このプロセスは、コードリフレクションなど実行時にコードが読み取り可能であることに依存するプラグインやカスタムネイティブコードを使用する場合、Capacitorで問題を引き起こすことがあります。ProGuardはコードをスキャンしてアプリのサイズを最適化・縮小しようとしますが、このプロセスでプラグインの機能に重要なクラスやメソッドが削除されることがあります。
+R8 は、`app/build.gradle` の release ブロックで `minifyEnabled` が `true` のときに、アプリのコードを縮小・最適化・難読化します。Capacitor 9 のアプリではデフォルトで有効です。無効にするには `minifyEnabled false` を設定します。
 
-Capacitor v3.2.3以降、Capacitorプラグイン、パーミッション、およびアクティビティ結果のコア機能をカバーするProGuardルールがCapacitorに含まれています。v3.2.3より前のバージョンのCapacitorを使用している場合は、[以下のルール](https://github.com/ionic-team/capacitor/blob/main/android/capacitor/proguard-rules.pro)をAndroidプロジェクトの`proguard-rules.pro`ファイルに追加してください。これらのルールは、Capacitorのコア機能とコアプラグインの問題を解決するはずです。
+Capacitor と公式プラグインには必要なルールが同梱されているため、ほとんどのアプリで独自のルールは不要です。R8 はリリースビルドでのみ動作するので、公開前にリリースビルドでテストしてください。
 
-それらのルールを追加しても問題が発生する場合は、ソースプラグインまたはネイティブコードを特定し、特定のプラグインコードをカバーするルールを追加してみてください。例：
+### リリースビルドでのみ問題が起きる場合
 
-```
--keep class com.mythirdpartyplugin.** { *; }
-```
-
-CapacitorプラグインがProGuardの問題を引き起こしていることが確実で、すべてのプラグインをProGuard処理から除外しても構わない場合は、以下のProGuardルールですべてのプラグインクラスコードをカバーできます：
+R8 は、名前で参照されるクラス、ネイティブコードから呼び出されるコード、`@SerializedName` のない Gson モデルなど、使用を検出できないコードを削除または改名します。エラーに表示されるクラスを特定し、`app/proguard-rules.pro` にそのクラスを保持するルールを追加します。
 
 ```
--keep public class * extends com.getcapacitor.Plugin
+-keep class com.example.MyModel { <fields>; }
+```
+
+パッケージ全体を保持すると、その中のコードがすべて R8 の最適化対象から外れるため、ルールの適用範囲はできるだけ絞ります。プラグインのクラスが原因であれば、プラグインにルールを同梱できるよう作者に報告してください。
+
+リリースビルドが「Missing classes」で失敗した場合は、R8 が `app/build/outputs/mapping/release/missing_rules.txt` に出力したルールを追加します。
+
+### 古い保持ルールを使うライブラリ
+
+AGP 9 では、クラスを保持しても、そのコンストラクタは自動的には保持されません。次のライブラリの旧バージョンは以前の挙動に依存しているため、R8 を有効にすると実行時にエラーが発生します。アプリの依存関係に含まれている場合は、ライブラリを更新するか、該当するルールを `app/proguard-rules.pro` に追加してください。
+
+| ライブラリ | 修正バージョン | ルール |
+| :------ | :------- | :--- |
+| Room | 2.7 | `-keep class * extends androidx.room.RoomDatabase { <init>(); }` |
+| WorkManager | 2.10 | `-keepclassmembers class * extends androidx.work.InputMerger { <init>(); }` |
+| firebase-components（Firebase と ML Kit が使用） | 18.0.1 | `-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }` |
+
+ほかのライブラリで同じ問題が起きた場合は、クラスのみを保持する既存のルールを `app/proguard-rules.pro` にコピーし、そこに `{ <init>(); }` を追加します。
+
+### スタックトレース
+
+R8 はクラス名・メソッド名の対応表を `app/build/outputs/mapping/release/mapping.txt` に出力し、Google Play が読み取れるよう AAB に含めます。Crashlytics の Gradle プラグインもこの対応表をアップロードします。自分でスタックトレースを復元するには [retrace](https://developer.android.com/tools/retrace) を使用します。
+
+### リソースの縮小
+
+`shrinkResources` はデフォルトで無効です。Play Console には無効と表示されますが、Google Play の最適化スコアはアプリのコードのみを評価するため、リソースの縮小がスコアに与える影響はほとんどありません。有効にする場合は、`capacitor.config.json` で名前を指定した通知アイコンや通知音など、アプリが名前でのみ参照するリソースを、次のような `app/src/main/res/raw/keep.xml` で保持してください。
+
+```xml
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@drawable/ic_stat_notify" />
+```
+
+### Capacitor 8
+
+Capacitor 8 のアプリでは R8 はデフォルトで無効です。有効にするには Capacitor 8.5.4 以降を使い、`proguard-android-optimize.txt` に切り替えてください。`proguard-android.txt` では R8 の最適化が無効になります。
+
+```diff
+buildTypes {
+    release {
+-       minifyEnabled false
+-       proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
++       minifyEnabled true
++       proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+    }
+}
 ```

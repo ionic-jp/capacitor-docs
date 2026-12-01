@@ -14,6 +14,10 @@ slug: /guides/splash-screens-and-icons
 npm install @capacitor/assets --save-dev
 ```
 
+:::info
+npm 12 では `@capacitor/assets` 4.0.0 以降を使用してください。以前のバージョンが必要とするインストールスクリプトは npm 12 によりブロックされます。[npm 12](/main/getting-started/environment-setup.md#npm-12) を参照してください。
+:::
+
 以下のフォルダ/ファイル名構造を使用してアイコンとスプラッシュ画面のソース画像を用意します：
 ```
 assets/

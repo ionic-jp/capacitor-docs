@@ -8,8 +8,12 @@ slug: /android/setting-target-sdk
 すべてのAndroidアプリケーションは、ターゲットSDKバージョン、つまりアプリケーションが実行されるように設計されたAndroidのバージョンを指定する必要があります。毎年、GoogleはAndroidオペレーティングシステムのアップデートをリリースし、その後アプリケーションがターゲットにする必要があるバージョン番号を引き上げます。通常、[この日付は毎年8月31日](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en)です。このため、アプリケーションを最新バージョンのAndroidで最新の状態に保つことが重要です。Capacitorアプリケーションでは、`/android/variables.gradle`ファイルでターゲットSDKを指定することでこれを行います。
 
 ```groovy
-targetSdkVersion = 36
+targetSdkVersion = 37
 ```
+
+:::note
+Capacitor 9 以降、アプリの `build.gradle` で `targetSdkVersion` を明示しない場合、AGP 9 は `compileSdkVersion` から値を決定するため、両方が同じ値になります。`variables.gradle` の `targetSdkVersion` は参照用およびライブラリモジュール用に残りますが、アプリの `defaultConfig` からは読み取りません。
+:::
 
 ## Capacitor Androidの要件
 
@@ -21,6 +25,7 @@ Capacitorでは、AndroidターゲットSDKバージョンはCapacitorのメジ�
 
 | Capacitor Android | ターゲットSDKバージョン |
 | ----------------- | ------------------ |
+| 9.x               | 37                 |
 | 8.x               | 36                 |
 | 7.x               | 35                 |
 | 6.x               | 34                 |

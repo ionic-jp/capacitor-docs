@@ -806,13 +806,33 @@ export interface PluginsConfig {
      *
      * This option is only supported on Android.
      *
-     * `css` = Injects CSS variables (`--safe-area-inset-*`) containing correct safe area inset values into the webview.
+     * `native`（推奨）: Chromium 140 未満では WebView にパディングを設け、`env(safe-area-inset-*)` を `0px` に設定します。140 以降では WebView が `viewport-fit` メタタグに従います。`viewport-fit="cover"` の場合は画面の端まで表示され、`env(safe-area-inset-*)` に正しい値が入ります。たとえば、この値をパディングに使って表示を調整できます。
      *
-     * `disable` = Disable CSS variables injection.
+     * `css`: `native` と同様の処理に加え、正しいセーフエリアのインセットを持つ CSS 変数（`--safe-area-inset-*`）を WebView に注入します。
+     *
+     * `disable`（非推奨）: セーフエリアのインセット処理を完全に無効にします。
+     * この場合、アプリのコードでインセットを処理する必要があります。
+     * ネイティブコードと WebView のコンテンツでセーフエリアを正しく処理しないと、表示が崩れる場合があります。
      *
      * @default "css"
      */
-    insetsHandling?: 'css' | 'disable';
+    insetsHandling?: 'native' | 'css' | 'disable';
+
+    /**
+     * 検出対象のメタタグ `viewport-fit=` に初期値を設定します。
+     * エッジツーエッジに対応する多くのアプリでは、最終的な値は `cover` です。
+     * 初期値を `cover` にすると、レイアウトのずれやちらつきを抑えられます。
+     * 起動時から `cover` になることが分かっている場合は、ここで指定してください。
+     * ここで指定した値にかかわらず、最終的には検出された正しい値が使われます。
+     * そのためには `insetsHandling` が `native` または `css` である必要があります。
+     * この初期値はレイアウトのずれやちらつきを抑えるためだけに使われます。
+     *
+     * Android 専用のオプションです。
+     *
+     * @default undefined
+     */
+    initialViewportFitValueHint?: 'auto' | 'contain' | 'cover';
+    
     /**
      * The style of the text and icons of the system bars.
      *

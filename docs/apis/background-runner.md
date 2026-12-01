@@ -1,8 +1,8 @@
 ---
 title: Background Runner Capacitor Plugin API
 description: Capacitor Background Runner
-custom_edit_url: https://github.com/ionic-team/capacitor-background-runner/blob/main/packages/capacitor-plugin/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-background-runner/blob/main/packages/capacitor-plugin/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-background-runner/blob/next/packages/capacitor-plugin/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-background-runner/blob/next/packages/capacitor-plugin/src/definitions.ts
 sidebar_label: Background Runner
 ---
 
@@ -87,22 +87,12 @@ Apple requires privacy descriptions to be specified in `Info.plist` for location
 
 ## Android
 
-Insert the following line to `android/app/build.gradle`:
+追加の設定は不要です。
 
-```diff
-...
+既存の Android プロジェクトを更新する場合、以前のバージョンで使っていた次の項目は削除できます。
 
-repositories {
-    flatDir{
-        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
-+		dirs '../../node_modules/@capacitor/background-runner/android/src/main/libs', 'libs'
-    }
-}
-...
-
-```
-
-If you are upgrading from 1.0.5 with an existing Android project, be sure to delete the `android-js-engine-release.aar` from `android/src/main/libs`.
+- `android/app/build.gradle` の `flatDir` ブロック内にある `dirs '../../node_modules/@capacitor/background-runner/android/src/main/libs', 'libs'` の行
+- 1.0.5 以前から更新した場合は `android/src/main/libs/android-js-engine-release.aar`
 
 ### Geolocation
 
@@ -197,14 +187,14 @@ On load, Background Runner will automatically register a
 background task that will be scheduled and run once your app is
 backgrounded.
 
-| Prop            | Type                 | Description                                                                                                                                                                                          | Since |
-| --------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| **`label`**     | <code>string</code>  | The name of the runner, used in logs.                                                                                                                                                                | 1.0.0 |
-| **`src`**       | <code>string</code>  | The path to the runner JavaScript file, relative to the app bundle.                                                                                                                                  | 1.0.0 |
-| **`event`**     | <code>string</code>  | The name of the event that will be called when the OS executes the background task.                                                                                                                  | 1.0.0 |
-| **`repeat`**    | <code>boolean</code> | If background task should repeat based on the interval set in `interval`.                                                                                                                            | 1.0.0 |
-| **`interval`**  | <code>number</code>  | The number of minutes after the the app is put into the background in which the background task should begin. If `repeat` is true, this also specifies the number of minutes between each execution. | 1.0.0 |
-| **`autoStart`** | <code>boolean</code> | Automatically register and schedule background task on app load.                                                                                                                                     | 1.0.0 |
+| Prop            | Type                 | Description                                                                                                                                                                                      | Since |
+| --------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- |
+| **`label`**     | <code>string</code>  | ログに表示されるランナー名。                                                                                                                                                            | 1.0.0 |
+| **`src`**       | <code>string</code>  | アプリバンドルを基準としたランナーの JavaScript ファイルの相対パス。                                                                                                                              | 1.0.0 |
+| **`event`**     | <code>string</code>  | OS がバックグラウンドタスクを実行するときに呼び出すイベント名。                                                                                                              | 1.0.0 |
+| **`repeat`**    | <code>boolean</code> | `interval` で指定した間隔でバックグラウンドタスクを繰り返すかどうか。                                                                                                                        | 1.0.0 |
+| **`interval`**  | <code>number</code>  | アプリがバックグラウンドに移ってからタスクを開始するまでの時間（分）。`repeat` が true の場合は、繰り返しの間隔（分）も指定します。 | 1.0.0 |
+| **`autoStart`** | <code>boolean</code> | アプリの読み込み時にバックグラウンドタスクを自動登録し、実行を予約します。                                                                                                                                 | 1.0.0 |
 
 ### Examples
 
@@ -529,7 +519,7 @@ Send basic local notifications.
 | **`sound`**            | <code>string</code>  | Name of the audio file to play when this notification is displayed. Include the file extension with the filename. On iOS, the file should be in the app bundle. On Android, the file should be in res/raw folder. Recommended format is `.wav` because is supported by both iOS and Android. Only available for iOS and Android &lt; 26. For Android 26+ use channelId of a channel configured with the desired sound. If the sound file is not found, (i.e. empty string or wrong name) the default system notification sound will be used. If not provided, it will produce the default sound on Android and no sound on iOS. | 1.0.0 |
 | **`actionTypeId`**     | <code>string</code>  | Associate an action type with this notification.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 1.0.0 |
 | **`threadIdentifier`** | <code>string</code>  | Used to group multiple notifications. Sets `threadIdentifier` on the [`UNMutableNotificationContent`](https://developer.apple.com/documentation/usernotifications/unmutablenotificationcontent). Only available for iOS.                                                                                                                                                                                                                                                                                                                                                                                                        | 1.0.0 |
-| **`summaryArgument`**  | <code>string</code>  | The string this notification adds to the category's summary format string. Sets `summaryArgument` on the [`UNMutableNotificationContent`](https://developer.apple.com/documentation/usernotifications/unmutablenotificationcontent). Only available for iOS.                                                                                                                                                                                                                                                                                                                                                                    | 1.0.0 |
+| **`summaryArgument`**  | <code>string</code>  | カテゴリの要約フォーマット文字列にこの通知が追加する文字列。iOS 専用です。**このオプションは効果がありません。** [`UNMutableNotificationContent`](https://developer.apple.com/documentation/usernotifications/unmutablenotificationcontent) の `summaryArgument` は iOS 15 で非推奨となり、システムが値を無視するため、通知の内容には設定されません。                                                                                                                                                                                                                        | 1.0.0 |
 | **`group`**            | <code>string</code>  | Used to group multiple notifications. Calls `setGroup()` on [`NotificationCompat.Builder`](https://developer.android.com/reference/androidx/core/app/NotificationCompat.Builder) with the provided value. Only available for Android.                                                                                                                                                                                                                                                                                                                                                                                           | 1.0.0 |
 | **`groupSummary`**     | <code>string</code>  | If true, this notification becomes the summary for a group of notifications. Calls `setGroupSummary()` on [`NotificationCompat.Builder`](https://developer.android.com/reference/androidx/core/app/NotificationCompat.Builder) with the provided value. Only available for Android when using `group`.                                                                                                                                                                                                                                                                                                                          | 1.0.0 |
 | **`extra`**            | <code>any</code>     | Set extra data to store within this notification.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | 1.0.0 |

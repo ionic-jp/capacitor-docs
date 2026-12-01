@@ -73,5 +73,27 @@ Finally, click the Run button to launch the app and start using Live Reload.
 Alternatively to setting `url` in `capacitor.config.json`, you can set the live reload url directly from the CLI when running the app from the command line:
 
 ```bash
-npx cap run --live-reload --port 8100
+npx cap run --url http://192.168.1.68:8100
 ```
+
+## Android 17 の Live Reload
+
+Android 17（API レベル 37）では、API 37 を対象とするアプリが LAN 上のデバイスに接続するには `ACCESS_LOCAL_NETWORK` 権限が必要です。Live Reload で開発用コンピューターの LAN アドレスからアプリを読み込む場合も対象です。`capacitor.config.json` の `server.url` と `npx cap run --url` の両方に適用され、CLI が作成する `server` 設定も含まれます。
+
+権限がないと、Web View はページを読み込めず `net::ERR_LOCAL_NETWORK_PERMISSION_MISSING` を表示します。権限要求を行うページ自体が開かないため、Android の権限ダイアログも表示されません。キャッシュしたページは開けることがあるため、権限が有効かを確かめるにはアプリのデータを消去してください。
+
+Android 17 以降で `npx cap run android --url` を使うと、CLI が設定を行います。権限はビルド中だけ宣言され、プロジェクトの `AndroidManifest.xml` は元のままです。インストール後、CLI は `adb` で権限を付与し、アプリを再起動してページを読み込みます。Live Reload 以外で LAN に接続する場合は、アプリ自身で権限を宣言・要求する必要があります。
+
+`capacitor.config.json` で `server.url` を指定し、Android Studio から実行する場合など、`--url` を使わない場合は次のどちらかを行います。
+
+- **`adb` で権限を付与する。** あらかじめ `AndroidManifest.xml` に権限を宣言してください。インストール後、`com.example.app` をアプリのパッケージ ID に置き換えて次を実行します。
+
+  ```bash
+  adb shell pm grant com.example.app android.permission.ACCESS_LOCAL_NETWORK
+  ```
+
+  アプリのデータを消去したりアンインストールしたりすると権限が取り消されるため、その後はコマンドを再実行してください。
+
+- **端末の設定で権限を付与する。** **設定** > **アプリ** > 対象アプリ > **権限** > **付近のデバイス** を開き、**許可**を選択します。`AndroidManifest.xml` に宣言していれば、実行時にまだ要求していなくても設定に表示されます。メニュー名は端末によって異なる場合があります。
+
+本番環境で `server.url` にローカルアドレスを指定してコンテンツを読み込むアプリにも同じ制限があり、ユーザーが端末の設定で権限を付与する必要があります。詳しくは[ローカルネットワーク上のデバイスへのアクセス](/main/android/configuration.md#ローカルネットワーク上のデバイスへのアクセス)を参照してください。

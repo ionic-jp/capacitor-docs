@@ -1,14 +1,14 @@
 ---
 title: Contacts Capacitor Plugin API
 description: Access, search, pick, create, update and remove device contacts.
-custom_edit_url: https://github.com/ionic-team/capacitor-contacts/blob/main/README.md
-editApiUrl: https://github.com/ionic-team/capacitor-contacts/blob/main/src/definitions.ts
+custom_edit_url: https://github.com/ionic-team/capacitor-contacts/blob/next/README.md
+editApiUrl: https://github.com/ionic-team/capacitor-contacts/blob/next/src/definitions.ts
 sidebar_label: Contacts
 ---
 
 # @capacitor/contacts
 
-Access, search, pick, create, update and remove device contacts.
+端末の連絡先にアクセスして検索、選択、作成、更新、削除できます。Web では使用できません。
 
 ## Install
 
@@ -43,11 +43,12 @@ contacts access without it:
 
 Notes:
 
-- The plugin uses the modern **Contacts framework** (`CNContactStore`,
-  never the deprecated AddressBook APIs), so it fully supports iOS 18+
-  **Limited Access**: `find`, `save` and `remove` operate on the subset the
-  user shared with the app, and `pickContact` presents the system picker
-  (which needs no permission and always shows the full contact list).
+- プラグインは非推奨の AddressBook API に代わり、現在の **Contacts フレームワーク**（`CNContactStore`）を
+  使用しており、iOS 18 以降の**Limited Access**に対応しています。
+  このモードでは、`find`、`save`、`remove` の操作は、
+  ユーザーがアプリと共有した連絡先だけが対象です。一方、`pickContact` と `pickContactField` は
+  システムの選択画面を開きます。この画面は権限を必要とせず、常にすべての
+  連絡先を表示します。
 - The `note` field is not supported on iOS: reading or writing it requires
   Apple's restricted `com.apple.developer.contacts.notes` entitlement. The
   field is omitted on read and ignored on save.
@@ -56,17 +57,45 @@ Notes:
 
 ## Android
 
-The plugin declares `READ_CONTACTS` and `WRITE_CONTACTS` in its own
-manifest; Gradle manifest merging adds them to your app automatically. Each
-method requests the runtime permission it needs the first time it runs;
-read for `find`/`pickContact`, read + write for `save`/`remove`.
+プラグインは自身のマニフェストで `READ_CONTACTS` と `WRITE_CONTACTS` を宣言し、
+Gradle がアプリのマニフェストに自動でマージします。
+各メソッドは初回実行時に必要な権限を要求します。
+`find` / `pickContact` には読み取り、`save` / `remove` には読み書きの権限が必要です。
+`pickContactField` は権限を必要としません。連絡先アプリを開き、
+電話番号、メールアドレス、住所のいずれかを選べるようにします。アプリには、
+ユーザーが選んだ項目に限り、一時的な読み取り権限が与えられます。
+
+:::warning[Google Play の要件]
+
+`pickContactField` は、主に Google Play の連絡先権限の制限に対応するためのメソッドです。この制限は Capacitor 9 以降を使用するアプリが対象です。アプリの用途を `pickContactField` だけで満たせるか確認してください。ほかのアクセスも必要な場合は、Play Console で申告が必要になることがあります。詳しくは [Google Play の説明](https://support.google.com/googleplay/android-developer/answer/16909972?sjid=14458661934730177096-EU#contacts-permissions)を参照してください。
+
+:::
+
+アプリが `pickContactField` だけを使用する場合は、連絡先権限を除外できます。
+アプリの `AndroidManifest.xml` に次のように記述し、
+マージ後のマニフェストから権限を削除してください。
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.READ_CONTACTS" tools:node="remove" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" tools:node="remove" />
+</manifest>
+```
+
+この場合、ほかのメソッドは必要な権限が宣言されていないため、
+`OS-PLUG-CONT-0021` で失敗します。
 
 ## Permission model
 
-This plugin intentionally exposes **no** `checkPermissions()` /
-`requestPermissions()` methods: permissions are requested implicitly by each
-method, matching the legacy `cordova-plugin-contacts` behavior. A call
-rejects with `OS-PLUG-CONT-0020` when the user denies access.
+このプラグインには `checkPermissions()` や `requestPermissions()` はありません。
+旧 `cordova-plugin-contacts` と同様に、それぞれのメソッドが
+必要な権限を暗黙的に要求します。
+ユーザーがアクセスを拒否すると、呼び出しは `OS-PLUG-CONT-0020` で失敗します。`pickContactField` は
+権限を必要としません。Android では、ほかのメソッドに必要な権限が
+アプリのマニフェストに宣言されていない場合、
+`OS-PLUG-CONT-0021` が返ります。
 
 ## Errors
 
@@ -82,6 +111,7 @@ Every rejection carries a structured code + message:
 | `OS-PLUG-CONT-0005` | Not supported                       |
 | `OS-PLUG-CONT-0006` | Operation cancelled (picker closed) |
 | `OS-PLUG-CONT-0020` | Permission denied                   |
+| `OS-PLUG-CONT-0021` | Android マニフェストに必要な権限が宣言されていません。 |
 
 ## Usage
 
@@ -108,8 +138,11 @@ const saved = await Contacts.save({
 // Update it (id present -> update)
 await Contacts.save({ contact: { ...saved, nickname: 'Countess' } });
 
-// Pick a contact with the native picker
+// ネイティブの選択画面で連絡先を選びます。Android では連絡先権限が必要です。
 const picked = await Contacts.pickContact();
+
+// 電話番号、メールアドレス、住所のいずれかを1件選びます。どちらのプラットフォームでも連絡先権限は不要です。
+const { value, type, displayName } = await Contacts.pickContactField({ field: 'phone' });
 
 // Remove it by id
 await Contacts.remove({ id: saved.id! });
@@ -123,6 +156,7 @@ await Contacts.remove({ id: saved.id! });
 * [`save(...)`](#save)
 * [`remove(...)`](#remove)
 * [`pickContact()`](#pickcontact)
+* [`pickContactField(...)`](#pickcontactfield)
 * [Interfaces](#interfaces)
 * [Type Aliases](#type-aliases)
 
@@ -223,6 +257,31 @@ contact's details.
 **Returns:** <code>Promise&lt;<a href="#contact">Contact</a>&gt;</code>
 
 **Since:** 1.0.0
+
+--------------------
+
+
+### pickContactField(...)
+
+```typescript
+pickContactField(options: PickContactFieldOptions) => Promise<PickedContactField>
+```
+
+ネイティブの連絡先選択画面に、指定した種類の情報だけを表示します。
+戻り値は、ユーザーが選んだ単一の値です。連絡先全体は返しません。
+ユーザーがキャンセルした場合は `OS-PLUG-CONT-0006` で失敗します。
+
+どちらのプラットフォームでも連絡先権限は不要です。Android アプリは
+マニフェストから READ_CONTACTS を省略できます。1回の呼び出しで選択できる
+データの種類は1つです。
+
+| Param         | Type                                                                        |
+| ------------- | --------------------------------------------------------------------------- |
+| **`options`** | <code><a href="#pickcontactfieldoptions">PickContactFieldOptions</a></code> |
+
+**Returns:** <code>Promise&lt;<a href="#pickedcontactfield">PickedContactField</a>&gt;</code>
+
+**Since:** 1.1.0
 
 --------------------
 
@@ -349,6 +408,43 @@ Options accepted by {@link ContactsPlugin.remove}.
 | Prop     | Type                | Description                             | Since |
 | -------- | ------------------- | --------------------------------------- | ----- |
 | **`id`** | <code>string</code> | The native id of the contact to remove. | 1.0.0 |
+
+
+#### PickedContactField
+
+{@link ContactsPlugin.pickContactField} でユーザーが選んだ値です。
+連絡先のうち、選んだ値とそのラベル、
+および連絡先の表示名だけを含みます。
+
+| Prop              | Type                                                                  | Description                                                                                            | Since |
+| ----------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ----- |
+| **`field`**       | <code>'phone' \| 'email' \| 'address'</code>                          | 選択した値の種類。要求時の指定に対応します。                                                       | 1.1.0 |
+| **`value`**       | <code>string</code>                                                   | 選択した電話番号、メールアドレス、または表示用に整形された住所。`field` に応じて決まります。 | 1.1.0 |
+| **`type`**        | <code>string</code>                                                   | 選択した値のラベル（例: `mobile`、`home`、`work`）。                                          | 1.1.0 |
+| **`displayName`** | <code>string</code>                                                   | 取得できる場合は、選択した値が属する連絡先の表示名。                                  | 1.1.0 |
+| **`address`**     | <code><a href="#pickedcontactaddress">PickedContactAddress</a></code> | 住所の構成要素。`field` が `address` の場合のみ含まれます。                               | 1.1.0 |
+
+
+#### PickedContactAddress
+
+{@link ContactsPlugin.pickContactField} が返す住所の構成要素。
+
+| Prop                | Type                | Description           | Since |
+| ------------------- | ------------------- | --------------------- | ----- |
+| **`streetAddress`** | <code>string</code> | 番地などの住所。   | 1.1.0 |
+| **`locality`**      | <code>string</code> | 市区町村。 | 1.1.0 |
+| **`region`**        | <code>string</code> | 州または地域。  | 1.1.0 |
+| **`postalCode`**    | <code>string</code> | 郵便番号。      | 1.1.0 |
+| **`country`**       | <code>string</code> | 国。          | 1.1.0 |
+
+
+#### PickContactFieldOptions
+
+{@link ContactsPlugin.pickContactField} に渡すオプション。
+
+| Prop        | Type                                         | Description                                                                                       | Since |
+| ----------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----- |
+| **`field`** | <code>'phone' \| 'email' \| 'address'</code> | 選択する連絡先情報の種類を1つ指定します。対応していない値では `OS-PLUG-CONT-0001` が返ります。 | 1.1.0 |
 
 
 ### Type Aliases

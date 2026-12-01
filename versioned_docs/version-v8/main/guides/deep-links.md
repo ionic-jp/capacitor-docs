@@ -196,7 +196,7 @@ iOS configuration involves creating a site association file and configuring the 
 
 ### Create Site Association File
 
-First, log into the [Apple Developer site](https://developer.apple.com). Navigate to the "Certificates, Identifiers, & Profiles" section and select your app's identifier. Note the Team ID and Bundle ID, and under Capabilities, toggle "Associated Domains" then save:
+まず、[Apple Developer サイト](https://developer.apple.com)にログインし、「Certificates, Identifiers & Profiles」でアプリの識別子を選択します。App ID Prefix（通常は Team ID と同じ）と Bundle ID を控え、「Capabilities」で「Associated Domains」を有効にして保存します。
 
 ![iOS Identifier Config](/img/v6/docs/guides/deep-links/ios-config.png)
 
@@ -204,7 +204,7 @@ Next, create the site association file (`apple-app-site-association`).
 
 > Note: Despite being a JSON file, do not save it with a file extension.
 
-An example of the `apple-app-site-association` file is below. Be sure to replace `TEAMID.BUNDLEID` with your own IDs (example: `8L65AZE66A.com.netkosoft.beerswift`).
+以下は `apple-app-site-association` ファイルの例です。`APPIDPREFIX.BUNDLEID` を自分の App ID Prefix と Bundle ID に置き換えてください（例: `8L65AZE66A.com.netkosoft.beerswift`）。
 
 ```json
 {
@@ -212,7 +212,7 @@ An example of the `apple-app-site-association` file is below. Be sure to replace
     "apps": [],
     "details": [
       {
-        "appID": "TEAMID.BUNDLEID",
+        "appID": "APPIDPREFIX.BUNDLEID",
         "paths": ["*"]
       }
     ]

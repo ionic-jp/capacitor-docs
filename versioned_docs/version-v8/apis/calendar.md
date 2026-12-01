@@ -8,7 +8,7 @@ sidebar_label: Calendar
 
 # @capacitor/calendar
 
-Create, find, modify and remove events in the device calendar.
+端末のカレンダーで予定を作成、検索、変更、削除できます。Web では使用できません。
 
 ## Install
 

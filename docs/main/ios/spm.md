@@ -69,7 +69,7 @@ Capacitor CLIは、新しいプラグインを同期するときにCapApp-SPMパ
 
 ### 移行ツールの使用
 
-Capacitor CLIには、CocoaPodsからSwift Package Managerへの移行を支援するコマンドがあります。ただし、2つの手動ステップがまだ必要です。注意すべき点として：Cordovaプラグインを使用するプロジェクトは動作するはずですが、`Package.swift`ファイルを生成する必要があるため、一部のプラグインは正しく動作しない場合があります。また、SPMバージョンが利用できないCapacitorプラグインを使用するプロジェクトは、正しく動作せず、移行中および`npx cap sync`の実行時に互換性のないプラグインについての警告が表示されます。
+Capacitor CLIには、CocoaPodsからSwift Package Managerへの移行を支援するコマンドがあります。ただし、1つの手動ステップがまだ必要です。注意すべき点として：Cordovaプラグインを使用するプロジェクトは動作するはずですが、`Package.swift`ファイルを生成する必要があるため、一部のプラグインは正しく動作しない場合があります。また、SPMバージョンが利用できないCapacitorプラグインを使用するプロジェクトは、正しく動作せず、移行中および`npx cap sync`の実行時に互換性のないプラグインについての警告が表示されます。
 
 開始するには、プロジェクトのルートで`npx cap spm-migration-assistant`を実行します。
 
@@ -78,7 +78,6 @@ Capacitor CLIには、CocoaPodsからSwift Package Managerへの移行を支援�
   - `Podfile`、`App.xcworkspace`、`Podfile.lock`を削除
   - 必要なファイルを含む`CapApp-SPM`ディレクトリを作成
   - プラグインから`Package.swift`を生成し、含められないものがあれば警告
-  - iOSプロジェクトディレクトリに`debug.xcconfig`を追加
 
 次に`npx cap open ios`を実行すると、以下のような画面が表示されるはずです：
 
@@ -100,23 +99,9 @@ Appをハイライトし、Package Dependenciesタブを選択し、このペー
 
 ![移行ステップ5](../../../static/img/spm/xcode-step-5.png)
 
-完了すると、このような画面が表示されるはずです。次に、`debug.xconfig`の追加に関する次のセクションに進みます
+完了すると、次のような画面が表示されます。
 
 ![移行ステップ6](../../../static/img/spm/xcode-step-6.png)
-
-#### debug.xcconfigをプロジェクトに追加
-
-アプリ情報タブから、Add Configuration file...を選択します
-
-![XCConfigステップ1](../../../static/img/spm/xcconfig-step1.png)
-
-次に`debug.xcconfig`というファイルを選択します
-
-![XCConfigステップ2](../../../static/img/spm/xcconfig-step2.png)
-
-最後にxcconfigを選択します
-
-![XCConfigステップ3](../../../static/img/spm/xcconfig-step3.png)
 
 この時点で完了であり、通常通りビルドして作業できます。
 

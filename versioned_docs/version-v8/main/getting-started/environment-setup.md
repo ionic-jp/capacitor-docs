@@ -21,6 +21,33 @@ node --version
 
 With Node installed, you can get started with creating Progressive Web Applications (PWA) with Capacitor.
 
+### npm 12
+
+npm 12 では、Capacitor プロジェクトに影響するデフォルトの動作が2つ変わりました。yarn または pnpm を使う場合、この節の手順は不要です。
+
+#### インストールスクリプトのブロック
+
+npm 12 では、承認するまで依存パッケージのインストールスクリプトが実行されません。`npm install` 自体は成功するため、ビルドの失敗や実行時に一部機能が動作しないことで初めて気付く場合があります。
+
+Capacitor CLI 8.6.0 以降では、`npx cap doctor` で npm がインストールスクリプトをブロックしたパッケージを確認できます。各パッケージを承認してから再ビルドしてください。
+
+```bash
+npm install-scripts approve <package>
+npm rebuild
+```
+
+承認だけではスクリプトは実行されないので、`npm rebuild` を実行してください。承認はバージョン単位のため、パッケージの更新後は同じ手順を繰り返します。
+
+#### Git の依存関係
+
+npm 12 は Git リポジトリからのインストールを拒否し、`EALLOWGIT` エラーを返します。リリース前の Capacitor の修正を試すには、GitHub の代わりに npm の `nightly` 版をインストールします。
+
+```bash
+npm install @capacitor/core@nightly
+```
+
+Git の依存関係が必要な場合は、`--allow-git=root` を渡し、プロジェクトの `package.json` に記載した Git 依存関係を許可します。
+
 ## iOS Requirements
 
 To build iOS apps, you will need **macOS**. While there are solutions like [Ionic Appflow](http://ionicframework.com/appflow) that can be used to perform iOS cloud builds if you don't have a Mac, it is highly recommended to have the tools available to you locally in order to properly test your Capacitor application.
