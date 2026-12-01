@@ -49,19 +49,19 @@ npx cap run android
 アプリケーションを繰り返しテストしたら、今度は他のモバイルデバイスに配布するための最終的なバイナリをコンパイルします。
 
 :::info
-また、[iOS上でXcodeを使ってアプリを実行する](/main/ios/index.md#running-in-xcode)、[Android上でAndroid Studioを使ってアプリを実行する](/main/android/index.md#running-with-android-studio) ことも可能です。どちらの方法も開発には有効です。どちらのオプションを選ぶか、試してみてください。
+また、[iOS上でXcodeを使ってアプリを実行する](/main/ios/index.md#xcode-での実行)、[Android上でAndroid Studioを使ってアプリを実行する](/main/android/index.md#android-studio-での実行) ことも可能です。どちらの方法も開発には有効です。どちらのオプションを選ぶか、試してみてください。
 :::
 
 ### ネイティブIDEを開く
 
 ネイティブプロジェクトをもっとコントロールしたい場合は、Capacitor CLIを使用してネイティブIDEを素早く開くことができます。
 
-[iOS Capacitor `.xcworkspace` プロジェクトをXcodeで開く](/main/ios/index.md#opening-the-ios-project) ためには、以下のコマンドを実行します。
+[iOS Capacitor `.xcworkspace` プロジェクトをXcodeで開く](/main/ios/index.md#ios-プロジェクトを開く) ためには、以下のコマンドを実行します。
 ```bash
 npx cap open ios
 ```
 
-同様に、[Android Capacitor プロジェクトを Android Studio で開く](/main/android/index.md#opening-the-android-project) には、以下のように実行します。
+同様に、[Android Capacitor プロジェクトを Android Studio で開く](/main/android/index.md#android-プロジェクトのオープン) には、以下のように実行します。
 ```bash
 npx cap open android
 ```

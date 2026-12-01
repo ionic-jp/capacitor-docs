@@ -19,7 +19,7 @@ Capacitor 3.0 では、アプリケーション内で `CAPBridgeViewController` 
 
 ### `MyViewController.swift` を作成する
 
-まず、[Xcodeを開いて](/main/ios/index.md#opening-the-ios-project)、**App**グループ（**App**ターゲットの下）を右クリックし、コンテキストメニューから**New File...**を選択し、ウィンドウで**Cocoa Touch Class**を選択し、次の画面で**Subclass of:**を`UIViewController`に設定し、ファイルを保存します。
+まず、[Xcodeを開いて](/main/ios/index.md#ios-プロジェクトを開く)、**App**グループ（**App**ターゲットの下）を右クリックし、コンテキストメニューから**New File...**を選択し、ウィンドウで**Cocoa Touch Class**を選択し、次の画面で**Subclass of:**を`UIViewController`に設定し、ファイルを保存します。
 
 ![New ViewController in Xcode](../../../static/img/v6/docs/ios/xcode-create-viewcontroller.png)
 ![Name ViewController in Xcode](../../../static/img/v6/docs/ios/xcode-name-viewcontroller.png)

@@ -21,7 +21,7 @@ JavaScriptとネイティブコード間の通信を行う最も簡単な方法�
 
 ### `EchoPlugin.java`
 
-まず、EchoPlugin.java`ファイルを作成します。Android Studioを開き(/main/android/index.md#opening-the-android-project)、**app**モジュールと**java**フォルダを展開、アプリのJavaパッケージを右クリックして、コンテキストメニューから **New** -> **Java Class** を選択して、ファイルを作成してください。
+まず、EchoPlugin.java`ファイルを作成します。Android Studioを開き(/main/android/index.md#android-プロジェクトのオープン)、**app**モジュールと**java**フォルダを展開、アプリのJavaパッケージを右クリックして、コンテキストメニューから **New** -> **Java Class** を選択して、ファイルを作成してください。
 
 ![Android Studio app package](../../../static/img/v6/docs/android/studio-app-package.png)
 

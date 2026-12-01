@@ -1,63 +1,63 @@
 ---
-title: Getting Started
-description: Communicate between JavaScript and Native Swift or Objective-C code
+title: はじめ方
+description: JavaScriptとSwiftまたはObjective-Cのネイティブコード間のコミュニケーション
 slug: /ios
 contributors:
   - dotNetkow
   - mlynch
 ---
 
-# Capacitor iOS Documentation
+# Capacitor iOS ドキュメンテーション
 
-Capacitor features a native iOS runtime that enables developers to communicate between JavaScript and Native Swift or Objective-C code.
+Capacitor は Native の iOS ブリッジを特徴としており、開発者は JavaScript と Native Swift または Objective-C コードとの間で通信できます。
 
-Capacitor iOS apps are configured and managed with Xcode and [CocoaPods](https://cocoapods.org/).
+Capacitor の iOS アプリは、Xcode と　[CocoaPods](https://cocoapods.org/)　で設定・管理されています。
 
-## iOS Support
+## iOS サポート
 
-iOS 16 以降に対応し、Xcode 27.0 以降が必要です（[環境構築](/main/getting-started/environment-setup.md#ios-requirements)を参照）。Capacitor は、非推奨の [UIWebView](https://developer.apple.com/documentation/uikit/uiwebview) に代わり [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview) を使用します。
+iOS 16 以降に対応し、Xcode 27.0 以降が必要です（[環境構築](/main/getting-started/environment-setup.md#iosの要件)を参照）。Capacitor は、非推奨の [UIWebView](https://developer.apple.com/documentation/uikit/uiwebview) に代わり [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview) を使用します。
 
-## Adding the iOS Platform
+## iOS プラットフォームの追加
 
-First, install the `@capacitor/ios` package.
+まず、 `@capacitor/ios` パッケージをインストールします。
 
 ```bash
 npm install @capacitor/ios
 ```
 
-Then, add the iOS platform.
+そして iOS プラットフォームを追加します。
 
 ```bash
 npx cap add ios
 ```
 
-## Opening the iOS Project
+## iOS プロジェクトを開く
 
-To open the project in Xcode, run:
+Xcode でプロジェクトを開くには、次のように実行します:
 
 ```bash
 npx cap open ios
 ```
 
-Alternatively, you can open Xcode manually by running:
+または、Xcode を手動で起動することもできます:
 
 ```bash
 open ios/App/App.xcworkspace
 ```
 
-## Running Your App
+## アプリの実行
 
-You can either run your app on the command-line or with Xcode.
+アプリを実行するには、コマンドラインで実行する方法と、Xcode で実行する方法があります。
 
-### Running on the Command-Line
+### コマンドラインでの実行
 
-To run the project on a device or simulator, run:
+デバイスやシミュレータでプロジェクトを実行するには、次のように実行します:
 
 ```bash
 npx cap run ios
 ```
 
-The command will prompt you to select a target. [Learn more about `run`](/cli/commands/run.md).
+コマンドを実行すると、ターゲットを選択するように促されます。詳しくは [ `run` をご覧ください](/cli/commands/run.md).
 
 ### Wireless iOS Devices
 
@@ -67,24 +67,24 @@ To enable running on wireless iOS devices, make sure your device is paired with 
 
 Your device should now show up in the list of available devices provided by `npx cap run ios --list`.
 
-### Running in Xcode
+### Xcode での実行
 
-In Xcode, first select the device or simulator and then click the play button to run your app.
+Xcode では、まずデバイスやシミュレータを選択し、再生ボタンをクリックしてアプリを実行します。
 
 ![Running your app](../../../static/img/v6/docs/ios/running.png)
 
-## Troubleshooting
+## トラブルシューティング
 
-If you encountered any issues while getting started, you can consult the [iOS Troubleshooting Guide](/main/ios/troubleshooting.md). Feel free to [open a discussion](https://github.com/ionic-team/capacitor/discussions/) if you need help.
+使い始めてから何か問題が発生した場合は、 [iOS トラブルシューティングガイド](/main/ios/troubleshooting.md)  を参考にしてください。ヘルプが必要な場合は、お気軽に [ディスカッションを開いてください](https://github.com/ionic-team/capacitor/discussions/) をご利用ください。
 
-## Next steps
+## 次のステップ
 
-You are now ready to continue developing and building your app. Use the various APIs available, Capacitor or Cordova plugins, or custom native code to build out the rest of your app.
+これで、アプリの開発と構築を続ける準備が整いました。利用可能な様々な API、Capacitor や Cordova のプラグイン、またはカスタムネイティブコードを使用して、アプリの残りの部分を構築してください。
 
 ## Further Reading
 
-Follow these guides for more information on each topic:
+各トピックの詳細については、以下のガイドを参照してください。
 
-[Configuring and setting permissions for iOS &#8250;](/main/ios/configuration.md)
+[iOS の設定とパーミッションの設定 &#8250;](/main/ios/configuration.md)
 
-[Building Native Plugins for iOS &#8250;](/plugins/creating-plugins/ios-guide.md)
+[iOS 用のネイティブプラグインの構築 &#8250;](/plugins/creating-plugins/ios-guide.md)

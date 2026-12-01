@@ -1,83 +1,83 @@
 ---
-title: Capacitor Android Documentation
-sidebar_label: Getting Started
+title: Capacitor Android ドキュメンテーション
+sidebar_label: はじめ方
 slug: /android
-description: Capacitor Android Documentation
+description: Capacitor Android ドキュメンテーション
 contributors:
   - mlynch
   - jcesarmobile
 ---
 
-# Capacitor Android Documentation
+# Capacitor Android ドキュメンテーション
 
-Capacitor features a native Android runtime that enables developers to communicate between JavaScript and Native Java or Kotlin code.
+Capacitor は Native の Android ランタイムを特徴としており、開発者は JavaScript と Native Java for Android コード間で通信することができます。
 
-Capacitor Android apps are configured and managed through Android Studio.
+Capacitor の Android アプリは、Android Studio で設定・管理されています。
 
-## Android Support
+## Androidサポート
 
 API 26 以降（Android 8 以降）に対応しています。Capacitor には Chrome 60 以降の Android WebView が必要です。Android 8～9 では [Google Chrome](https://play.google.com/store/apps/details?id=com.android.chrome) が WebView を提供し、Android 10 以降では [Android System WebView](https://play.google.com/store/apps/details?id=com.google.android.webview) を使用します。
 
-## Adding the Android Platform
+## Android プラットフォームの追加
 
-First, install the `@capacitor/android` package.
+まず、`@capacitor/android` パッケージをインストールします。
 
 ```bash
 npm install @capacitor/android
 ```
 
-Then, add the Android platform.
+次に、Androidのプラットフォームを追加します。
 
 ```bash
 npx cap add android
 ```
 
-## Opening the Android Project
+## Android プロジェクトのオープン
 
-To open the project in Android Studio, run:
+Android Studio でプロジェクトを開くには、次のように実行します:
 
 ```bash
 npx cap open android
 ```
 
-Alternatively, you can open Android Studio and import the `android/` directory as an Android Studio project.
+あるいは、Android Studio を開いて、 `android/` ディレクトリを Android Studio プロジェクトとしてインポートすることもできます。
 
 ## Running Your App
 
-You can either run your app on the command-line or with Android Studio.
+作成したアプリは、コマンドラインまたは Android Studio で実行することができます。
 
 > Android エミュレーターには API 26 以降のシステムイメージが必要です。エミュレーターの System WebView は自動更新されません。実機は API 26 でも、System WebView が更新されていれば動作します。
 
-### Running on the Command-Line
+### コマンドラインでの実行
 
-To run the project on a device or emulator, run:
+物理デバイスやエミュレータでプロジェクトを実行するには、次のように実行します:
 
 ```bash
 npx cap run android
 ```
 
-The command will prompt you to select a target. [Learn more about `run`](/cli/commands/run.md).
+コマンドを実行すると、ターゲットを選択するように促されます。詳しくは [`run`](/cli/commands/run.md) をご覧ください。
 
-> Either a physical Android device or a downloaded emulator system image is required to use the `run` command. See the [documentation here for creating emulator devices and downloading system images in Android Studio](https://developer.android.com/studio/run/managing-avds).
+> `run` コマンドを使用するには、物理的なAndroidデバイスか、ダウンロードしたエミュレータのシステムイメージのどちらかが必要です。Android Studio でのエミュレータデバイスの作成とシステムイメージのダウンロードについては、 [こちらのドキュメント](https://developer.android.com/studio/run/managing-avds) を参照してください。
 
-### Running with Android Studio
+### Android Studio での実行
 
-In Android Studio, first select the device or emulator and then click the run or debug button to run your app. Unless you're debugging Java or Kotlin code, the run button is preferred.
+Android Studio では、まずデバイスやエミュレータを選択し、実行またはデバッグボタンをクリックしてアプリを実行します。Java や Kotlin のコードをデバッグするのでなければ、実行ボタンが好ましいでしょう。
 
 ![Running App](../../../static/img/v6/docs/android/running.png)
 
-## Troubleshooting
+## トラブルシューティング
 
-If you encountered any issues while getting started, you can consult the [Android Troubleshooting Guide](/main/android/troubleshooting.md). Feel free to [open a discussion](https://github.com/ionic-team/capacitor/discussions/) if you need help.
+使い始めてすぐに何か問題が発生した場合は、 [Android トラブルシューティングガイド](/main/android/troubleshooting.md) を参考にしてください。お困りの方は、お気軽に [ディスカッションを開いて](https://github.com/ionic-team/capacitor/discussions/) までご連絡ください。
 
-## Next Steps
+## 次のステップ
 
-If your app ran you are now ready to continue developing and building your app. Use the various APIs available, Capacitor or Cordova plugins, or custom native code to build out the rest of your app.
+アプリが動作すれば、アプリの開発と構築を続ける準備が整いました。様々な API、Capacitor や Cordova のプラグイン、またはカスタムネイティブコードを使用して、アプリの残りの部分を構築してください。
 
 ## Further Reading
 
-Follow these Android-specific guides for more information on setting permissions for your app, updating dependencies, building plugins, and more:
+アプリのパーミッションの設定、依存関係の更新、プラグインの構築などの詳細については、以下の Android 固有のガイドを参照してください。
 
-[Configuring and setting permissions for Android &#8250;](/main/android/configuration.md)
+[Android の設定とパーミッションの設定 &#8250;](/main/android/configuration.md)
 
-[Building Native Plugins for Android &#8250;](/plugins/creating-plugins/android-guide.md)
+[Android 用のネイティブプラグインを作る &#8250;](/plugins/creating-plugins/android-guide.md)
